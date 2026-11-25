@@ -251,3 +251,12 @@ Every `patch/*` branch appends a concise `### Branch Notes: patch/<name>` subsec
 
 - **MCP Tool List Context Budget:** Adding `t3_usage_limits` (`patch/usage-limits`) increases `mcpToolListJsonBytes` in `apps/server/src/provider/agentContextBudget.json`. Always verify with `AgentContextBudget.test.ts` on `release`.
 - **Knip unused-entry checks:** Because `patch/dev-custom-ci` removes unused upstream workflows, keep any scripts referenced only by removed upstream workflows listed in `knip.jsonc`.
+
+### Branch Notes: `patch/usage-limits`
+
+- **Purpose:** Adds the built-in `t3_usage_limits` MCP tool so agents can refresh and inspect T3 subscription quota snapshots across provider instances and usage hubs.
+- **Key changes:**
+  - `apps/server/src/mcp/toolkits/orchestrator/tools.ts` & `handlers.ts`: registers `t3_usage_limits` and actively refreshes provider/hub usage limits on call.
+  - `apps/server/src/mcp/toolkits/orchestrator/usageLimitsPatch.test.ts`: unit test covering `t3_usage_limits`.
+  - `packages/shared/src/t3McpToolPresentation.ts` & `packages/client-runtime/src/t3ToolSummary.ts`: adds native T3 icon, action label, and summary string for `usage-limits`.
+- **Rebase / merge notes:** Update `mcpToolListJsonBytes` in `apps/server/src/provider/agentContextBudget.json` if `AgentContextBudget.test.ts` reports a new byte count.
