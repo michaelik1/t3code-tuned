@@ -322,15 +322,16 @@ export const make = ElectronUpdater.of({
       return Effect.void;
     });
   }),
-  setChannel: Effect.fn("ElectronUpdater.setChannel")(function (channel) {
+  setChannel: Effect.fn("ElectronUpdater.setChannel")(function (_channel) {
     return Effect.suspend(() => {
-      autoUpdater.channel = channel;
+      // This fork only publishes stable (`latest*.yml`) releases.
+      autoUpdater.channel = "latest";
       return Effect.void;
     });
   }),
-  setAllowPrerelease: Effect.fn("ElectronUpdater.setAllowPrerelease")(function (value) {
+  setAllowPrerelease: Effect.fn("ElectronUpdater.setAllowPrerelease")(function (_value) {
     return Effect.suspend(() => {
-      autoUpdater.allowPrerelease = value;
+      autoUpdater.allowPrerelease = false;
       return Effect.void;
     });
   }),
