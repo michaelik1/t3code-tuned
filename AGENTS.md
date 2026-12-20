@@ -155,3 +155,99 @@ Read the matching doc before changing code in that area; code review enforces th
 - No continuously repainting animations; they peg the GPU on high-refresh displays.
 - Security matters, but do not over-index on dev-mode or maintainer-only features. Read [SECURITY.md](SECURITY.md) before auditing or triaging reports.
 - If a rule here fights the task in front of you, say so loudly and get a human sign-off before breaking it.
+
+---
+
+## Fork & Patch Maintenance Playbook (`michaelik1/t3code-tuned`)
+
+This repository is a personal fork of `pingdotgg/t3code` (migrated from `michaelik1/t3code-enhancement-patches`). Upstream `AGENTS.md` above remains the authoritative project map, architecture guide, and safety/style reference; this section documents the fork-specific branch model, release pipeline, and maintenance rules.
+
+### 1. Remotes & Branch Topology
+
+- **Remotes:**
+  - `origin`: `git@github.com:michaelik1/t3code-tuned.git` (this fork)
+  - `upstream`: `https://github.com/pingdotgg/t3code.git` (official T3 Code)
+- **Base branch (`main`):**
+  - Tracks official upstream **stable** release tags (currently `v0.1.17`, commit `7d83e0cad9`) plus fork playbook docs in `AGENTS.md` and `README.md`.
+  - Updated only when a new upstream stable release tag ships (e.g. `v0.1.18`).
+- **Patch branches (`patch/*`, all branched off `main`):**
+  - **Naming convention:**
+    - `patch/<name>` — feature/behavior patches that change the shipped application code.
+    - `patch/dev-<name>` — development, CI, tooling, or release-infrastructure branches that do not change application runtime code (e.g. `patch/dev-custom-ci`).
+  1. `patch/custom-updater` — `<upstream>-patch.<major>.<minor>` semver ordering, `ElectronUpdater` patch-aware update checks (locked to Stable track), `michaelik1/t3code-tuned` CLI/install URLs, and forced `latest*.yml` updater manifest emission.
+  2. `patch/usage-limits` — built-in `t3_usage_limits` MCP tool that refreshes and returns provider & hub usage quotas with native T3 presentation.
+  3. `patch/disable-telemetry` — permanently disables all external/phone-home telemetry (PostHog / `ingest.t3.codes` analytics, owner/provider ID harvesting, and T3 Connect Axiom OTLP relay tracing).
+  4. `patch/codex-shadow-home` — replaces stale local `*.sqlite*`, `config.toml`, `version.json`, and `project-metadata-locks` files in Codex shadow homes with shared symlinks (and defers gracefully on Windows file locks) so multi-account Codex instances stop failing on startup.
+  5. `patch/dev-custom-ci` — `patch-release.json`, `RELEASE_NOTES.md`, `knip.jsonc` adjustments, and desktop-only GitHub Actions release pipeline (`.github/workflows/release.yml` + `release-desktop.yml`) targeting macOS (`arm64`, `x64`), Windows (`x64`, `arm64` + WSL runtime), and Linux (`x64`, `arm64`). Mobile builds are intentionally excluded.
+- **Integration / release branch (`release`):**
+  - Merge of all active `patch/*` branches plus any `apps/server/src/provider/agentContextBudget.json` adjustment.
+  - Release builds are triggered from `release` via GitHub Actions `workflow_dispatch`.
+
+### 2. Per-Branch `AGENTS.md` Rule
+
+Every `patch/*` branch appends a concise `### Branch Notes: patch/<name>` subsection at the bottom of `AGENTS.md` summarizing what that branch changes, which files it touches, and any rebase/integration traps. When merging into `release`, keep the main playbook plus a combined summary of the merged branches.
+
+### 3. Versioning, Release Notes & Build Scope
+
+- **Version format:** `v<upstream>-patch.<major>.<minor>` (e.g. `v0.1.17-patch.3.0`), configured in `patch-release.json` on `patch/dev-custom-ci` (`upstream_tag` + `patch_version`).
+  - Keep `patch_version` monotonic across feature generations (do not reset it to `1.0` on an upstream bump).
+- **Release title:** Same as the release tag — `v<upstream>-patch.<major>.<minor>` (e.g. `v0.1.17-patch.3.0`), with no `Patched T3 Code` prefix.
+- **Release notes file:** `RELEASE_NOTES.md` on `patch/dev-custom-ci` (uses `{{UPSTREAM_TAG}}` placeholder; `release.yml` reads it automatically so the workflow never needs manual edits for release copy).
+- **Release notes template (English):**
+  ```markdown
+  ## Based on upstream stable [{{UPSTREAM_TAG}}](https://github.com/pingdotgg/t3code/releases/tag/{{UPSTREAM_TAG}})
+
+  ### Included patches
+
+  - **<Human-readable patch name>** — <short, user-friendly description>.
+
+  ### Changes
+
+  - <Concrete fixes, patch updates, newly added patches, or CI/release changes in this release — omit section if none>
+
+  ### Downloads
+
+  Builds are unsigned.
+  ```
+  - `### Included patches` is a concise, user-friendly overview ("booklet") of the product patches (`patch/<name>`) shipped in the fork — use human-readable names (no raw branch names) and avoid low-level implementation details. Keep this list stable across releases; only add/remove/edit entries when the set of shipped patches or a patch's user-facing scope changes.
+  - `### Changes` lists what specifically changed in the current release (bug fixes, patch updates, newly added/removed patches, and CI/release changes) with slightly more detail. Omit `### Changes` if there are no release-specific changes.
+  - Keep `### Downloads` minimal with only `Builds are unsigned.` (GitHub Releases already lists the build assets).
+- **Platforms built:** Desktop only — macOS (`arm64`, `x64`), Windows (`x64`, `arm64` with embedded Linux WSL runtimes), and Linux (`x64`, `arm64` AppImage/deb + CLI archives). Mobile (iOS/Android), npm CLI publish, AUR, and relay deploys are not built or published in this fork.
+
+### 4. Updating to a New Upstream Stable Release (e.g. `v0.1.18`)
+
+1. **Fetch upstream tag and rebase `main`:**
+   ```powershell
+   git fetch upstream --tags
+   git checkout main
+   git rebase v0.1.18
+   git push origin main --force-with-lease
+   ```
+2. **Rebase each active `patch/*` branch onto the new `main`:**
+   ```powershell
+   foreach ($b in @("patch/custom-updater", "patch/usage-limits", "patch/disable-telemetry", "patch/codex-shadow-home", "patch/dev-custom-ci")) {
+     git checkout $b
+     git rebase main
+     git push origin $b --force-with-lease
+   }
+   ```
+   - On `patch/dev-custom-ci`, update `upstream_tag` (and `patch_version` if needed) in `patch-release.json` and update `RELEASE_NOTES.md`.
+3. **Rebuild `release`:**
+   ```powershell
+   git checkout -B release main
+   git merge patch/custom-updater patch/usage-limits patch/disable-telemetry patch/codex-shadow-home patch/dev-custom-ci -m "Merge patch/* branches into release (v0.1.18-patch.X.Y)"
+   ```
+   - Resolve `AGENTS.md`.
+   - Update `mcpToolListJsonBytes` in `apps/server/src/provider/agentContextBudget.json` if `AgentContextBudget.test.ts` reports a new byte count.
+4. **Verify locally and publish:**
+   ```powershell
+   vp test run packages/shared/src/semver.test.ts apps/server/src/mcp/toolkits/orchestrator/usageLimitsPatch.test.ts apps/server/src/provider/AgentContextBudget.test.ts apps/server/src/provider/Drivers/CodexHomeLayout.test.ts apps/server/src/telemetry/AnalyticsService.test.ts
+   vp run --filter t3 typecheck
+   git push origin release --force-with-lease
+   gh workflow run release.yml --ref release -R michaelik1/t3code-tuned
+   ```
+
+### 5. Key Technical Gotchas
+
+- **MCP Tool List Context Budget:** Adding `t3_usage_limits` (`patch/usage-limits`) increases `mcpToolListJsonBytes` in `apps/server/src/provider/agentContextBudget.json`. Always verify with `AgentContextBudget.test.ts` on `release`.
+- **Knip unused-entry checks:** Because `patch/dev-custom-ci` removes unused upstream workflows, keep any scripts referenced only by removed upstream workflows listed in `knip.jsonc`.
