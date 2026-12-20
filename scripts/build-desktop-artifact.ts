@@ -2975,7 +2975,11 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
   if (!isDesktopPreviewVersion(version)) {
     const publishConfig = yield* resolveGitHubPublishConfig(updateChannel);
     if (publishConfig) {
-      buildConfig.publish = [publishConfig];
+      buildConfig.publish = [
+        /-patch\.\d+\.\d+$/.test(version) && publishConfig.channel === undefined
+          ? { ...publishConfig, channel: "latest" as const }
+          : publishConfig,
+      ];
     } else if (mockUpdates) {
       buildConfig.publish = [
         {
@@ -3370,6 +3374,9 @@ const countPayloadFiles = Effect.fn("desktopArtifact.countPayloadFiles")(functio
     if (directory === undefined) break;
     const entries = yield* fs.readDirectoryEntries(directory);
     for (const { name, type } of entries) {
+      // The native Windows builder prepares a variable number of bytecode cache files.
+      // The file limit checks the actual application payload, as in the upstream Linux cross-build.
+      if (directory === path.join(root, "resources") && name === "server-compile-cache") continue;
       const entryPath = path.join(directory, name);
       const kind = yield* resolveEntryType(fs, entryPath, type);
       if (kind === "Directory") {
@@ -3693,6 +3700,18 @@ export const validateWindowsPackagedPayload = Effect.fn(
   }
 
   const fileCount = yield* countPayloadFiles(packagedAppDir);
+  const compileCachePath = path.join(resourcesDir, "server-compile-cache");
+  if (yield* fs.exists(compileCachePath).pipe(Effect.orElseSucceed(() => false))) {
+    const cacheFileCount = yield* countPayloadFiles(compileCachePath);
+    if (cacheFileCount > 64) {
+      return yield* new WindowsPackagedPayloadValidationError({
+        reason: "file-limit-exceeded",
+        packagedAppDir,
+        fileCount: cacheFileCount,
+        fileLimit: 64,
+      });
+    }
+  }
   if (fileCount > fileLimit) {
     return yield* new WindowsPackagedPayloadValidationError({
       reason: "file-limit-exceeded",
