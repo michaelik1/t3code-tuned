@@ -251,3 +251,13 @@ Every `patch/*` branch appends a concise `### Branch Notes: patch/<name>` subsec
 
 - **MCP Tool List Context Budget:** Adding `t3_usage_limits` (`patch/usage-limits`) increases `mcpToolListJsonBytes` in `apps/server/src/provider/agentContextBudget.json`. Always verify with `AgentContextBudget.test.ts` on `release`.
 - **Knip unused-entry checks:** Because `patch/dev-custom-ci` removes unused upstream workflows, keep any scripts referenced only by removed upstream workflows listed in `knip.jsonc`.
+
+### Branch Notes: `patch/dev-custom-ci`
+
+- **Purpose:** Configures desktop-only multi-platform patched release builds via GitHub Actions (`workflow_dispatch`) and tracks the active fork release version and release notes.
+- **Key changes:**
+  - `patch-release.json`: sets `upstream_tag` (`v0.1.17`) and `patch_version` (`3.0`).
+  - `RELEASE_NOTES.md`: release notes template using `{{UPSTREAM_TAG}}` placeholder, consumed automatically by `release.yml`.
+  - `.github/workflows/release.yml` & `release-desktop.yml`: desktop-only release pipeline (macOS `arm64`/`x64` on `macos-26`, Windows `x64`/`arm64` + WSL runtime, Linux `x64`/`arm64` AppImage/deb + CLI archives) with `.env.example` T3 Connect config fallback and tag-only GitHub Release titles; removes unused upstream mobile/relay/PR workflows.
+  - `scripts/prepare-server-compile-cache.cjs`: raises compile cache generation timeout to 300s for Rosetta on GitHub-hosted `macos-26`.
+  - `knip.jsonc`: keeps scripts referenced only by removed upstream workflows listed as entries.
