@@ -1,6 +1,7 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Runs the same shell command electron-updater would, without blocking.
 import * as NodeChildProcess from "node:child_process";
 
+import { compareSemverVersions, parseSemver } from "@t3tools/shared/semver";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -9,7 +10,13 @@ import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 
 import * as Electron from "electron";
-import { AppImageUpdater, autoUpdater, DebUpdater, MacUpdater } from "electron-updater";
+import {
+  AppImageUpdater,
+  autoUpdater,
+  DebUpdater,
+  MacUpdater,
+  type UpdateInfo,
+} from "electron-updater";
 
 type AutoUpdater = typeof autoUpdater;
 type SpawnLog = (cmd: string, args?: Array<string>, ...rest: Array<unknown>) => Promise<boolean>;
@@ -134,6 +141,27 @@ const installDebInBackground = async (
     delete (updater as Partial<DebUpdaterInternals>).doInstall;
   }
 };
+
+function isPatchedUpdateAvailable(
+  currentVersion: string,
+  candidateVersion: string,
+  allowDowngrade: boolean,
+): boolean | null {
+  if (parseSemver(candidateVersion) === null || parseSemver(currentVersion) === null) {
+    return null;
+  }
+  const comparison = compareSemverVersions(candidateVersion, currentVersion);
+  if (comparison === 0) {
+    return false;
+  }
+  return comparison > 0 ? true : allowDowngrade;
+}
+
+interface AutoUpdaterPatchInternals {
+  isUpdateAvailable: (updateInfo: UpdateInfo) => boolean | Promise<boolean>;
+}
+
+let defaultIsUpdateAvailable: ((updateInfo: UpdateInfo) => boolean | Promise<boolean>) | undefined;
 
 export type ElectronUpdaterFeedUrl = Parameters<AutoUpdater["setFeedURL"]>[0];
 
@@ -294,15 +322,16 @@ export const make = ElectronUpdater.of({
       return Effect.void;
     });
   }),
-  setChannel: Effect.fn("ElectronUpdater.setChannel")(function (channel) {
+  setChannel: Effect.fn("ElectronUpdater.setChannel")(function (_channel) {
     return Effect.suspend(() => {
-      autoUpdater.channel = channel;
+      // This fork only publishes stable (`latest*.yml`) releases.
+      autoUpdater.channel = "latest";
       return Effect.void;
     });
   }),
-  setAllowPrerelease: Effect.fn("ElectronUpdater.setAllowPrerelease")(function (value) {
+  setAllowPrerelease: Effect.fn("ElectronUpdater.setAllowPrerelease")(function (_value) {
     return Effect.suspend(() => {
-      autoUpdater.allowPrerelease = value;
+      autoUpdater.allowPrerelease = false;
       return Effect.void;
     });
   }),
@@ -328,6 +357,15 @@ export const make = ElectronUpdater.of({
     },
   ),
   checkForUpdates: Effect.fn("ElectronUpdater.checkForUpdates")(function (manualInstall) {
+    const updaterInternals = autoUpdater as unknown as AutoUpdaterPatchInternals;
+    defaultIsUpdateAvailable ??= updaterInternals.isUpdateAvailable.bind(autoUpdater);
+    const fallback = defaultIsUpdateAvailable;
+    updaterInternals.isUpdateAvailable = (updateInfo) =>
+      isPatchedUpdateAvailable(
+        autoUpdater.currentVersion.version,
+        updateInfo.version,
+        autoUpdater.allowDowngrade,
+      ) ?? fallback(updateInfo);
     const channel = autoUpdater.channel;
     return Effect.tryPromise({
       try: () => {

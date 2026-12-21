@@ -398,31 +398,20 @@ function AboutVersionSection() {
           }
           managed={updatesDenial}
           control={
-            <Select
-              value={selectedUpdateChannel}
-              onValueChange={(value) => {
-                if (value !== selectedUpdateChannel) {
-                  setSwitchChannel(value as DesktopUpdateChannel);
-                }
-              }}
-            >
+            <Select value="latest">
               <SelectTrigger
                 size="sm"
                 className="w-full sm:w-40"
                 aria-label={gt`Update track`}
-                disabled={switchChannel !== null || updateRun !== null}
+                disabled
               >
-                <SelectValue>{channelSwitchLabel(selectedUpdateChannel, messages)}</SelectValue>
+                <SelectValue>{channelSwitchLabel("latest", messages)}</SelectValue>
               </SelectTrigger>
               <SelectPopup align="end" alignItemWithTrigger={false}>
                 <SelectItem hideIndicator value="latest">
                   <T>Stable</T>
                 </SelectItem>
-                <SelectItem
-                  hideIndicator
-                  value="nightly"
-                  disabled={nightlyDeniedBy !== undefined && selectedUpdateChannel !== "nightly"}
-                >
+                <SelectItem hideIndicator value="nightly" disabled>
                   <T>Nightly</T>
                 </SelectItem>
               </SelectPopup>

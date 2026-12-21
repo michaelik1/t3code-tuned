@@ -251,3 +251,14 @@ Every `patch/*` branch appends a concise `### Branch Notes: patch/<name>` subsec
 
 - **MCP Tool List Context Budget:** Adding `t3_usage_limits` (`patch/usage-limits`) increases `mcpToolListJsonBytes` in `apps/server/src/provider/agentContextBudget.json`. Always verify with `AgentContextBudget.test.ts` on `release`.
 - **Knip unused-entry checks:** Because `patch/dev-custom-ci` removes unused upstream workflows, keep any scripts referenced only by removed upstream workflows listed in `knip.jsonc`.
+
+### Branch Notes: `patch/custom-updater`
+
+- **Purpose:** Enables `<upstream>-patch.<major>.<minor>` release versioning (e.g. `0.1.17-patch.3.0`) and automatic updates from `michaelik1/t3code-tuned` GitHub Releases.
+- **Key changes:**
+  - `packages/shared/src/semver.ts` & `semver.test.ts`: parses and orders `-patch.<major>.<minor>` versions above the base upstream version (`0.1.11 < 0.1.11-patch.1.0 < 0.1.11-patch.3.0 < 0.1.12-patch.1.0`).
+  - `packages/shared/src/cliRelease.ts` & `cliRelease.test.ts`, `apps/desktop/src/app/DesktopStartupRecovery.ts`, `scripts/install.{sh,ps1}`: point CLI archive downloads (used by SSH provisioning, `t3 update`, and pinned runtimes), startup recovery links, and install scripts to `michaelik1/t3code-tuned` instead of `pingdotgg/t3code`.
+  - `apps/desktop/src/electron/ElectronUpdater.ts`: overrides `autoUpdater.isUpdateAvailable` using `compareSemverVersions` so Electron's updater accepts patched releases instead of treating `-patch.*` as a lower prerelease, and locks `channel` to `"latest"` (`allowPrerelease = false`) since the fork only publishes stable releases.
+  - `apps/web/src/components/settings/SettingsPanels.tsx`: disables the desktop `Update track` select on `Stable` so users cannot switch to the unavailable `Nightly` track.
+  - `scripts/build-desktop-artifact.ts` & `build-desktop-artifact.test.ts`: sets `channel: "latest"` on GitHub publish config for `-patch.*` builds so `electron-builder` emits `latest*.yml` manifests, and bounds `resources/server-compile-cache` separately (64 files) from the 80-file Windows payload limit.
+- **Rebase notes:** Watch `createBuildConfig` and `validateWindowsPackagedPayload` in `scripts/build-desktop-artifact.ts` if upstream changes updater channels or payload checks.
