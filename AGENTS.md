@@ -252,12 +252,14 @@ Every `patch/*` branch appends a concise `### Branch Notes: patch/<name>` subsec
 - **MCP Tool List Context Budget:** Adding `t3_usage_limits` (`patch/usage-limits`) increases `mcpToolListJsonBytes` in `apps/server/src/provider/agentContextBudget.json`. Always verify with `AgentContextBudget.test.ts` on `release`.
 - **Knip unused-entry checks:** Because `patch/dev-custom-ci` removes unused upstream workflows, keep any scripts referenced only by removed upstream workflows listed in `knip.jsonc`.
 
-### Branch Notes: `patch/dev-custom-ci`
+### Branch Notes: `release`
 
-- **Purpose:** Configures desktop-only multi-platform patched release builds via GitHub Actions (`workflow_dispatch`) and tracks the active fork release version and release notes.
-- **Key changes:**
-  - `patch-release.json`: sets `upstream_tag` (`v0.1.17`) and `patch_version` (`3.0`).
-  - `RELEASE_NOTES.md`: release notes template using `{{UPSTREAM_TAG}}` placeholder, consumed automatically by `release.yml`.
-  - `.github/workflows/release.yml` & `release-desktop.yml`: desktop-only release pipeline (macOS `arm64`/`x64` on `macos-26`, Windows `x64`/`arm64` + WSL runtime, Linux `x64`/`arm64` AppImage/deb + CLI archives) with `.env.example` T3 Connect config fallback and tag-only GitHub Release titles; removes unused upstream mobile/relay/PR workflows.
-  - `scripts/prepare-server-compile-cache.cjs`: raises compile cache generation timeout to 300s for Rosetta on GitHub-hosted `macos-26`.
-  - `knip.jsonc`: keeps scripts referenced only by removed upstream workflows listed as entries.
+- **Purpose:** Integration branch combining all active `patch/*` branches on top of `main` (`v0.1.17`) for publishing patched desktop releases (`v0.1.17-patch.3.1`).
+- **Merged patch branches:**
+  1. `patch/custom-updater` — `<upstream>-patch.<major>.<minor>` semver, Electron auto-updater (locked to Stable track), and `michaelik1/t3code-tuned` CLI/SSH release URLs & install scripts.
+  2. `patch/usage-limits` — `t3_usage_limits` MCP tool, native UI presentation, and `agentContextBudget.json` budget (`mcpToolListJsonBytes: 65469`).
+  3. `patch/disable-telemetry` — permanently disables PostHog (`ingest.t3.codes`) analytics, owner ID harvesting, and Axiom relay tracing.
+  4. `patch/codex-shadow-home` — replaces stale local `*.sqlite*`, `config.toml`, `version.json`, and `project-metadata-locks` entries in Codex shadow homes with shared symlinks.
+  5. `patch/codex-windowsapps-repair` — auto-repairs stale `WindowsApps\OpenAI.Codex_*` paths in `~/.codex/config.toml` and `openai-bundled` `.mcp.json` files on Windows so Computer Use / Skydive (`cua_repl`, `node_repl`, `notify`) keep working after Store updates.
+  6. `patch/blue-image-chip` — restores the blue `--context-chip-image` accent on `ImageChipButton` in the composer and chat timeline.
+  7. `patch/dev-custom-ci` — `patch-release.json`, `RELEASE_NOTES.md`, and multi-platform desktop-only GitHub Actions release workflow.
