@@ -6,13 +6,13 @@
 - **Usage Limits MCP Tool** — adds `t3_usage_limits` to built-in T3 MCP with live provider/hub quota refresh.
 - **Telemetry Disabled** — permanently disables PostHog (`ingest.t3.codes`) analytics, owner/provider ID harvesting, and T3 Connect Axiom relay tracing.
 - **Codex Shadow Home Fix** — prevents startup failures and config desync on Windows when using multiple Codex accounts.
+- **Codex WindowsApps Auto-Repair** — automatically updates stale `WindowsApps\OpenAI.Codex_*` paths in Codex config and bundled plugin manifests on Windows so Computer Use / Skydive (`cua_repl`, `node_repl`) keep working after Microsoft Store updates.
+- **Blue Image Chips** — restores the blue accent color on inline image attachment chips in the composer and chat timeline.
 
 ### Changes
 
-- Rebased fork from `v0.1.13` to upstream stable `v0.1.17` (bringing thread groups, pop-out thread windows, subagents panel, voice notes, terminal browser links, broadcast mode, `/fork`, and major Windows/UI/network performance improvements).
-- Retired **Antigravity Usage Limits** and **1-Hour Local Voice Dictation** patches — both are now supported natively in upstream `v0.1.17` (per-profile Antigravity limits and uncapped voice dictation).
-- Retired **Tools & Skills** patch in favor of upstream's native `Settings → Tools` MCP management and `:skill` expansion.
-- Locked desktop updater track to Stable and adapted `ElectronUpdater` to `electron-updater` 6.8.9.
+- Added **Codex WindowsApps Auto-Repair** on Windows: queries the installed `OpenAI.Codex` package via Win32 registry (`advapi32.dll`) whenever a referenced `WindowsApps\OpenAI.Codex_*` folder is missing and updates `~/.codex/config.toml` and `openai-bundled` `.mcp.json` files automatically.
+- Added **Blue Image Chips**: restored `kind="image"` on `ImageChipButton` so inline image attachments stand out in blue again.
 
 ### Downloads
 
