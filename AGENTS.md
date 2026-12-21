@@ -251,9 +251,3 @@ Every `patch/*` branch appends a concise `### Branch Notes: patch/<name>` subsec
 
 - **MCP Tool List Context Budget:** Adding `t3_usage_limits` (`patch/usage-limits`) increases `mcpToolListJsonBytes` in `apps/server/src/provider/agentContextBudget.json`. Always verify with `AgentContextBudget.test.ts` on `release`.
 - **Knip unused-entry checks:** Because `patch/dev-custom-ci` removes unused upstream workflows, keep any scripts referenced only by removed upstream workflows listed in `knip.jsonc`.
-
-### Branch Notes: `patch/codex-windowsapps-repair`
-
-- **Purpose:** Automatically repairs stale `WindowsApps\OpenAI.Codex_<old>` paths in `~/.codex/config.toml` and `~/.codex/plugins/cache/openai-bundled/**/.mcp.json` on Windows after Microsoft Store updates `OpenAI.Codex`, so Computer Use / Skydive (`cua_repl`, `node_repl`, `notify`) keep working without launching official Codex Desktop.
-- **Files touched:** `apps/server/src/provider/Drivers/CodexWindowsAppsRepair.ts`, `apps/server/src/provider/Drivers/CodexWindowsAppsRepair.test.ts`, `apps/server/src/provider/Drivers/CodexHomeLayout.ts`.
-- **Rebase/integration notes:** Invoked at the top of `materializeCodexShadowHome` (before the `authOverlay` early return so both direct and shadow-home modes are covered). Uses `koffi` (`advapi32.dll`) only when a referenced `OpenAI.Codex_*` folder is actually missing on disk.
