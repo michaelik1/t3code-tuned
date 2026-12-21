@@ -251,3 +251,9 @@ Every `patch/*` branch appends a concise `### Branch Notes: patch/<name>` subsec
 
 - **MCP Tool List Context Budget:** Adding `t3_usage_limits` (`patch/usage-limits`) increases `mcpToolListJsonBytes` in `apps/server/src/provider/agentContextBudget.json`. Always verify with `AgentContextBudget.test.ts` on `release`.
 - **Knip unused-entry checks:** Because `patch/dev-custom-ci` removes unused upstream workflows, keep any scripts referenced only by removed upstream workflows listed in `knip.jsonc`.
+
+### Branch Notes: `patch/blue-image-chip`
+
+- **Purpose:** Restores the blue `--context-chip-image` accent on `ImageChipButton` in both the composer and chat message timeline (upstream removed `kind="image"` in `v0.1.17`).
+- **Files touched:** `apps/web/src/components/contextChipParts.tsx`.
+- **Rebase/integration notes:** Single-prop addition (`kind="image"`) on `ContextChip` inside `ImageChipButton`.

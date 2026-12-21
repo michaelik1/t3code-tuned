@@ -170,6 +170,7 @@ export function ImageChipButton({
   const gt = useGT();
   return (
     <ContextChip
+      kind="image"
       render={<button type="button" disabled={disabled} />}
       aria-label={
         suffix
