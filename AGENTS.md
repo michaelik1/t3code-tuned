@@ -251,12 +251,3 @@ Every `patch/*` branch appends a concise `### Branch Notes: patch/<name>` subsec
 
 - **MCP Tool List Context Budget:** Adding `t3_usage_limits` (`patch/usage-limits`) increases `mcpToolListJsonBytes` in `apps/server/src/provider/agentContextBudget.json`. Always verify with `AgentContextBudget.test.ts` on `release`.
 - **Knip unused-entry checks:** Because `patch/dev-custom-ci` removes unused upstream workflows, keep any scripts referenced only by removed upstream workflows listed in `knip.jsonc`.
-
-### Branch Notes: `patch/disable-telemetry`
-
-- **Purpose:** Permanently disables all external/phone-home telemetry (PostHog / `https://ingest.t3.codes` analytics, provider/owner identity harvesting, and T3 Connect Axiom OTLP relay tracing), regardless of environment variables or build flags.
-- **Key changes:**
-  - `apps/server/src/telemetry/AnalyticsService.ts` & `AnalyticsService.test.ts`: replaces PostHog batching, hardcoded API key, identity lookup, and background flush fibers with a pure no-op service.
-  - `apps/server/src/serverRuntimeStartup.ts`: short-circuits `recordStartupHeartbeat` to `Effect.void` so startup does not read `~/.codex/auth.json`, `~/.claude.json`, or `CLOUD_LINKED_USER_ID` for telemetry owners.
-  - `packages/shared/src/otelEnvironment.ts`, `packages/shared/src/relayTracing.ts`, `apps/server/src/cloud/{publicConfig,relayTracing}.ts`, `apps/web/src/cloud/publicConfig.ts`, `apps/desktop/src/ipc/methods/window.ts` (and matching tests): unconditionally disables relay client tracing (`isRelayTracingEnabled = false`, `RelayTracing.layer = Option.none()`, `resolveRelayClientTracingConfig = null`, `relayTelemetryEnabled = false`).
-- **What stays intact:** Local on-disk diagnostic logs (`server.trace.ndjson`, `desktop.trace.ndjson`), internal Electron-to-server IPC (`DesktopTelemetryPublisher` for power/update state), and user-configured OTLP export in Settings → Diagnostics (off by default).
