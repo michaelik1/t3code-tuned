@@ -251,3 +251,9 @@ Every `patch/*` branch appends a concise `### Branch Notes: patch/<name>` subsec
 
 - **MCP Tool List Context Budget:** Adding `t3_usage_limits` (`patch/usage-limits`) increases `mcpToolListJsonBytes` in `apps/server/src/provider/agentContextBudget.json`. Always verify with `AgentContextBudget.test.ts` on `release`.
 - **Knip unused-entry checks:** Because `patch/dev-custom-ci` removes unused upstream workflows, keep any scripts referenced only by removed upstream workflows listed in `knip.jsonc`.
+
+### Branch Notes: `patch/usage-bars`
+
+- **Purpose:** Restores the unified thin `UsageRow` meter bars (matching `Context`, `CPU`, `Memory`, `Disk`) with subtle 1px pace ticks in `ThreadDetailsUsage`, defaults limit groups to expanded, shows `5h · Weekly` percentages when collapsed, and adds a 1-click refresh button in the group header.
+- **Files touched:** `apps/web/src/components/chat/ThreadDetailsUsage.tsx`.
+- **Rebase/integration notes:** Self-contained UI change in `ThreadDetailsUsage.tsx` reusing the existing `UsageRow` and `RefreshIcon` components.
