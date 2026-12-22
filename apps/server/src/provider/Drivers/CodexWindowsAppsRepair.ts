@@ -1,3 +1,4 @@
+import * as NodeModule from "node:module";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -5,6 +6,9 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
 import * as HostProcess from "@t3tools/shared/HostProcess";
+
+// A single-executable server resolves packages on disk only through `require`.
+const requireForKoffi = NodeModule.createRequire(import.meta.url);
 
 class CodexWindowsAppsRegistryError extends Schema.TaggedError<CodexWindowsAppsRegistryError>()(
   "CodexWindowsAppsRegistryError",
@@ -50,8 +54,7 @@ function compareCodexPackageVersionsDesc(left: string, right: string): number {
 }
 
 async function readInstalledCodexPackagesFromRegistry(): Promise<ReadonlyArray<string>> {
-  const koffiMod = await import("koffi");
-  const koffi = koffiMod.default ?? koffiMod;
+  const koffi = requireForKoffi("koffi") as typeof import("koffi");
   const advapi32 = koffi.load("advapi32.dll");
   const RegOpenKeyExW = advapi32.func("__stdcall", "RegOpenKeyExW", "int32", [
     "intptr_t",
