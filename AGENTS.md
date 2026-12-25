@@ -251,3 +251,16 @@ Every `patch/*` branch appends a concise `### Branch Notes: patch/<name>` subsec
 
 - **MCP Tool List Context Budget:** Adding `t3_usage_limits` (`patch/usage-limits`) increases `mcpToolListJsonBytes` in `apps/server/src/provider/agentContextBudget.json`. Always verify with `AgentContextBudget.test.ts` on `release`.
 - **Knip unused-entry checks:** Because `patch/dev-custom-ci` removes unused upstream workflows, keep any scripts referenced only by removed upstream workflows listed in `knip.jsonc`.
+
+### Branch Notes: `patch/antigravity-cache-keepalive`
+
+- **Purpose:** Adds an opt-in Antigravity 5-minute prompt-cache countdown and manual/automatic keepalive ping section to the Thread Details right panel, configured in General settings (`Prompt cache`).
+- **Touched files:**
+  - `packages/contracts/src/settings.ts` — client settings for default auto-ping mode (`off` | `subagents` | `always`, default `subagents`), lead seconds (`20`), max consecutive pings (`3`), and ping prompt text.
+  - `apps/web/src/components/chat/antigravityCacheKeepalive.logic.ts` (+ `.test.ts`) — pure timer, Antigravity driver detection, and auto-ping eligibility logic.
+  - `apps/web/src/state/antigravityCacheKeepalive.ts` — per-thread mode override store, ping dispatch (`dispatchMode: "start"`), and global single-timer background watcher across live environments.
+  - `apps/web/src/components/chat/ThreadDetailsCacheKeepalive.tsx`, `threadDetailsItems.ts`, `ThreadDetailsPanel.tsx` — right-panel card (`cacheKeepalive` block, default hidden, shown only for Antigravity threads).
+  - `apps/web/src/components/settings/AntigravityCacheKeepaliveSettings.tsx`, `SettingsPanels.tsx`, `settingsSearch.ts` — General settings section and search index entries.
+  - `apps/web/src/components/AntigravityCacheKeepaliveCoordinator.tsx`, `apps/web/src/routes/__root.tsx` — mounts the global keepalive watcher.
+  - `apps/web/src/i18n/translations/*.json` — regenerated GT message catalogs.
+- **Rebase / integration notes:** Purely client-side (`packages/contracts` + `apps/web`); no server/DB migrations. If `THREAD_DETAILS_ITEMS` or `ClientSettingsSchema` changes upstream, keep the `cacheKeepalive` item id and client settings fields intact and re-run `vp run i18n:generate` in `apps/web`.

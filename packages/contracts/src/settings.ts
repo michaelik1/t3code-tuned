@@ -386,6 +386,19 @@ export type ToolCallVisibility = typeof ToolCallVisibility.Type;
 export const ScreenReaderAnnouncements = Schema.Literals(["status", "messages", "everything"]);
 export type ScreenReaderAnnouncements = typeof ScreenReaderAnnouncements.Type;
 
+export const ANTIGRAVITY_CACHE_TTL_MS = 5 * 60 * 1000;
+export const MIN_ANTIGRAVITY_CACHE_KEEPALIVE_LEAD_SECONDS = 5;
+export const MAX_ANTIGRAVITY_CACHE_KEEPALIVE_LEAD_SECONDS = 120;
+export const DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_LEAD_SECONDS = 20;
+export const MAX_ANTIGRAVITY_CACHE_KEEPALIVE_MAX_PINGS = 20;
+export const DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_MAX_PINGS = 3;
+export const DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_MODE = "subagents" as const;
+export const DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_MESSAGE =
+  '[keepalive] Cache warmup ping. Reply with "." only; do not run tools or act on previous tasks.';
+
+export const AntigravityCacheKeepaliveMode = Schema.Literals(["off", "subagents", "always"]);
+export type AntigravityCacheKeepaliveMode = typeof AntigravityCacheKeepaliveMode.Type;
+
 export const ModelFavorite = Schema.Struct({
   provider: ProviderInstanceId,
   model: TrimmedNonEmptyString,
@@ -662,6 +675,26 @@ export const ClientSettingsSchema = Schema.Struct({
   // Opt-in TeX typesetting in rendered Markdown. Off keeps math parsing and
   // KaTeX out of the render path entirely.
   mathRenderingEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
+  antigravityCacheKeepaliveMode: AntigravityCacheKeepaliveMode.pipe(
+    Schema.withDecodingDefault(Effect.succeed(DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_MODE)),
+  ),
+  antigravityCacheKeepaliveLeadSeconds: Schema.Int.check(
+    Schema.isBetween({
+      minimum: MIN_ANTIGRAVITY_CACHE_KEEPALIVE_LEAD_SECONDS,
+      maximum: MAX_ANTIGRAVITY_CACHE_KEEPALIVE_LEAD_SECONDS,
+    }),
+  ).pipe(
+    Schema.withDecodingDefault(Effect.succeed(DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_LEAD_SECONDS)),
+  ),
+  antigravityCacheKeepaliveMaxPings: Schema.Int.check(
+    Schema.isBetween({
+      minimum: 0,
+      maximum: MAX_ANTIGRAVITY_CACHE_KEEPALIVE_MAX_PINGS,
+    }),
+  ).pipe(Schema.withDecodingDefault(Effect.succeed(DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_MAX_PINGS))),
+  antigravityCacheKeepaliveMessage: Schema.String.pipe(
+    Schema.withDecodingDefault(Effect.succeed(DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_MESSAGE)),
+  ),
 });
 export type ClientSettings = typeof ClientSettingsSchema.Type;
 export type ClientSettingsPatch = Partial<ClientSettings>;

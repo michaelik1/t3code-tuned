@@ -906,6 +906,36 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("timestamp clock locale system browser os 12 hour 24 hour")],
   },
   {
+    id: "antigravity-cache-keepalive",
+    title: msg("Antigravity prompt cache"),
+    to: "/settings/general",
+    searchTerms: [msg("gemini antigravity cache warm timer keepalive ping 5 minutes subagents")],
+  },
+  {
+    id: "antigravity-cache-keepalive-mode",
+    title: msg("Default auto-ping mode"),
+    to: "/settings/general",
+    searchTerms: [msg("prompt cache antigravity gemini auto ping subagents always off")],
+  },
+  {
+    id: "antigravity-cache-keepalive-lead",
+    title: msg("Ping before expiry"),
+    to: "/settings/general",
+    searchTerms: [msg("prompt cache antigravity gemini lead seconds timer warmup")],
+  },
+  {
+    id: "antigravity-cache-keepalive-max-pings",
+    title: msg("Max consecutive auto-pings"),
+    to: "/settings/general",
+    searchTerms: [msg("prompt cache antigravity gemini ping limit cap always")],
+  },
+  {
+    id: "antigravity-cache-keepalive-message",
+    title: msg("Keepalive ping message"),
+    to: "/settings/general",
+    searchTerms: [msg("prompt cache antigravity gemini ping text message")],
+  },
+  {
     id: "response-streaming",
     title: msg("Response streaming"),
     to: "/settings/threads",

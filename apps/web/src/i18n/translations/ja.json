@@ -13060,9 +13060,15 @@
   "3e42814d5a07cf27": "リンク",
   "2fa87a620c5db1e0": "プルリクエストをリンク",
   "d623762e04508b76": [
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " が ",
-    { "i": 2, "v": "v" },
+    {
+      "i": 2,
+      "v": "v"
+    },
     " へのマージを希望しています"
   ],
   "0c29d9cc83d6b7a4": "メンテナーのアクセス設定を保存できませんでした",
@@ -14523,7 +14529,14 @@
   "90084d8fffa782d8": "あなたがリンク",
   "d7ed527e069220cf": "このスレッドから作成",
   "8f6d43742110dd63": "エージェントがリンク",
-  "a3d03da7c8b9912e": [{ "i": 1, "v": "v" }, " ", "にリンク"],
+  "a3d03da7c8b9912e": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    "にリンク"
+  ],
   "3b86a20ad2f01d95": "スタックで検出",
   "edd5611a96a67013": "除外済み",
   "3d6039f3e56f6448": "ホストの状態を待っています",
@@ -14555,8 +14568,24 @@
   "4b45e056cfaefaf6": "スレッドから除外",
   "5f029a6440de2840": "リンクされた項目を利用できません",
   "f4c3f09d10b451b3": "スレッドの環境を利用できません。",
-  "d2645d42c8609ac7": [["count", "plural", { "other": [["count"], " 件リンク済み"] }]],
-  "5b244ccb8a5d771e": [["count", "plural", { "other": [["count"], " 件オープン"] }]],
+  "d2645d42c8609ac7": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 件リンク済み"]
+      }
+    ]
+  ],
+  "5b244ccb8a5d771e": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 件オープン"]
+      }
+    ]
+  ],
   "106c1bf3308a8c33": "監視中: チェックの完了、コメントの追加、ブランチの競合が発生するとエージェントが起動します",
   "15a560968264b0ed": "開く",
   "a4e0e1e0bad3dcd8": "リンクされたプルリクエストはありません",
@@ -15031,6 +15060,23 @@
   "b35256ca61016104": "ソースを追加",
   "52814dd6f7d0a15c": "ハブを追加",
   "27b770d3402abfa2": "詳細設定",
+  "ce932b2eeb714547": "Off (manual only)",
+  "270cccdc170c4edc": "While subagents run",
+  "93b93b84e54cd805": "Always (up to limit)",
+  "bcba6621c6fe1629": "Antigravity prompt cache panel",
+  "d1cd4a78180718af": "Reset default auto-ping mode",
+  "96d70af6198fb476": "Default auto-ping mode",
+  "0d94102424cb1306": "Reset ping lead time to default",
+  "7fb448f158c31b33": "Ping lead seconds",
+  "3b3d03a64280fc10": "Reset max auto-pings to default",
+  "5c7dd024c8460548": "Max consecutive auto-pings",
+  "1b40906b43ec24d9": "Reset ping message to default",
+  "110180366383f7e3": "Keepalive ping message",
+  "06c4b4ab6a4d601d": "Show a 5-minute warm-cache timer with manual and automatic keepalive pings in the thread details panel for Antigravity threads.",
+  "867f34f6d8854b0a": "Default auto-ping mode for Antigravity threads. You can also override it per thread in the right panel.",
+  "48213cdaa2252d25": "How many seconds before the 5-minute window expires to send an automatic keepalive ping.",
+  "66d6f6dec28f4f0f": "Maximum consecutive automatic pings in Always mode before waiting for your next message. Set to 0 for unlimited.",
+  "a8af95f85b3448c0": "Message sent to the chat for manual and automatic keepalive pings. Blank falls back to the default prompt.",
   "2f0c483a5aea8b35": "アートワーク",
   "e1ade8e1d15f6e0d": "Nightly のアートワーク",
   "e37677a15b1dc4dc": "Dev のアートワーク",
@@ -15210,7 +15256,15 @@
   "e05df18a60c4310e": "共有ポリシー",
   "1a242d5421628927": "購読した間隔が経過した後に、バックグラウンド作業を実行してよいかを制御します。",
   "77fdf9a4e5c0285d": "リモートブランチの状態をバックグラウンドで更新します。",
-  "f611fca39aa67e8f": [["count", "plural", { "other": "秒" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "other": "秒"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "プロバイダーの状態確認の間隔",
   "bae66b38e31db722": "プロバイダーの利用可否、バージョン、認証状態を更新します。モデルカタログの更新はプロバイダーの更新確認に従います。",
   "4105164e21ea3baf": "ホストの電源モニター",
@@ -16685,6 +16739,38 @@
   "4ca899fc9f087a9e": "グループ",
   "a8719ef28bc70f35": "条件",
   "f6000f71c73b475d": "常に",
+  "3a2ce0ad919c720d": "Could not send cache ping",
+  "0325345a208bc875": "Active",
+  "74dee61f208a04b1": "Cold",
+  "4eee110446d294a6": "Cooling",
+  "f08f8283d845532b": "Warm",
+  "8062974976f47543": "Sending keepalive ping…",
+  "1caf94480f00c813": "Agent working. Cache stays warm.",
+  "70f4d2d3b365c9dd": "Paused while waiting for approval or input",
+  "f849653a5135c9f3": [
+    "Waiting on ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " subagent"],
+        "other": [["count"], " subagents"]
+      }
+    ],
+    " · ping in ",
+    ["nextPingIn"]
+  ],
+  "40fac58b2fff0bfe": ["Auto-ping in ", ["nextPingIn"], " (", ["used"], "/", ["maxPings"], ")"],
+  "b26aaa8e7f1954b9": ["Auto-ping in ", ["nextPingIn"]],
+  "d59f3f8f629e7d30": "Auto-pings automatically while subagents run",
+  "e7de24cae4f7b3eb": ["Auto-ping limit reached (", ["used"], "/", ["maxPings"], ")"],
+  "1290a7ed80d6f776": "Window elapsed. Send a turn or ping to warm.",
+  "0dd77946a5932c64": "Prompt cache",
+  "97199cfe435b3beb": "Send cache warmup ping",
+  "add844f20aa4503c": "Auto-ping mode",
+  "35bc5f944c1c9f0d": "Ping",
+  "5f8faca2d3a826a6": "Send a keepalive ping to keep the 5-minute cache warm",
+  "e1d35cc404279440": "Auto-ping",
   "43f352fb68f0096a": "when 式",
   "9ccdc3db777ed5db": [["command"], " のショートカットを編集: ", ["shortcut"]],
   "5cc061b32f25fe0a": "未割り当て",
@@ -20395,6 +20481,13 @@
   "e53926e46882fb86": "通知 トースト ポップアップ 完了 入力 承認 失敗 notification toast",
   "5ac8ffe5a0115823": "言語 ロケール 翻訳 english 英語 deutsch ドイツ語 español スペイン語 français フランス語 português ポルトガル語 brasil chinese 中文 中国語 japanese 日本語 korean 한국어 韓国語 russian русский スウェーデン語 swedish svenska ロシア語 sprache idioma langue 语言 言語 언어 язык language",
   "c07429ef849c64c3": "タイムスタンプ 時計 ロケール システム ブラウザー OS 12 時間制 24 時間制 timestamp clock",
+  "de29faf79533085e": "Antigravity prompt cache",
+  "7362550be8283b5c": "gemini antigravity cache warm timer keepalive ping 5 minutes subagents",
+  "5fe44df9c20b1278": "prompt cache antigravity gemini auto ping subagents always off",
+  "0948e610e9dac1b9": "Ping before expiry",
+  "e16dbcee240675c1": "prompt cache antigravity gemini lead seconds timer warmup",
+  "6c793c0fcc9e8baa": "prompt cache antigravity gemini ping limit cap always",
+  "8ac3b0bc92330b32": "prompt cache antigravity gemini ping text message",
   "91e5a5c66217e7d0": "出力 トークン 段落 バッファー 待機 ターン レガシー streaming",
   "70b8c36ffa9244b8": "差分 空白を無視 スペース 編集 デフォルト diff whitespace",
   "3d6868c98d7d9bc1": "折りたたみ 展開 ファイル プルリクエスト PR コード タブ collapsed expanded",
@@ -22555,10 +22648,22 @@
   "99787fcc8906b220": "絵文字",
   "9f218771174cc38d": "モノグラム",
   "d181b3bad4079daa": [
-    ["count", "plural", { "other": [["count"], " 件の T3 フィードバックを作成しました"] }]
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 件の T3 フィードバックを作成しました"]
+      }
+    ]
   ],
   "e7c9da1231bedb7a": [
-    ["count", "plural", { "other": [["count"], " 件の T3 フィードバックの作成を試みました"] }]
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 件の T3 フィードバックの作成を試みました"]
+      }
+    ]
   ],
   "99d5c1ebf7b55fa5": [
     [
@@ -22575,10 +22680,22 @@
     ]
   ],
   "7691b8f075264bbf": [
-    ["count", "plural", { "other": ["T3 ツールを ", ["count"], " 回検索しました"] }]
+    [
+      "count",
+      "plural",
+      {
+        "other": ["T3 ツールを ", ["count"], " 回検索しました"]
+      }
+    ]
   ],
   "8da6d26f2524bdc3": [
-    ["count", "plural", { "other": ["T3 ツールの検索を ", ["count"], " 回試みました"] }]
+    [
+      "count",
+      "plural",
+      {
+        "other": ["T3 ツールの検索を ", ["count"], " 回試みました"]
+      }
+    ]
   ],
   "0bbbf11cb77ddc50": [
     [
@@ -22653,8 +22770,22 @@
   "a0a40e4f3b7652dd": [["label"], "の項目"],
   "6bfbb7478e35f0f6": "辞書",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" (", { "i": 3, "v": "v" }, " 経由)"] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " (",
+        {
+          "i": 3,
+          "v": "v"
+        },
+        " 経由)"
+      ]
+    }
   ],
   "1d39176684bf17b3": "スキルの指示を挿入できませんでした。読み取り可能な完全なローカルスキルファイルを選択してください。",
   "c626556267b04869": "音声入力は送信されませんでした。元の下書きのキーを安全に保存するか削除してから、もう一度送信してください。",
@@ -22677,11 +22808,21 @@
     " オーナーの設定に従います。"
   ],
   "a21254b9f28477f8": [["repository"], " の ", ["label"], " アカウント"],
-  "ee6b90e6f14ca6b5": ["デフォルト（", { "t": "RedactedLogin", "i": 1 }, "）"],
+  "ee6b90e6f14ca6b5": [
+    "デフォルト（",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    "）"
+  ],
   "affaa9baf4210546": "デフォルト",
   "9074ac3bf0bf490a": [
     "このログインはサインインしていないため、",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " はデフォルトのアカウントを使用します。"
   ],
   "4e1b110c75783939": "上書きを解除",

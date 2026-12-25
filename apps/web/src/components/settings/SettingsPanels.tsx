@@ -134,6 +134,7 @@ import { useSearchableSetting } from "./settingsSearch";
 import { nativeLanguageName, SYSTEM_LANGUAGE } from "@t3tools/client-runtime/locales";
 import { SUPPORTED_LOCALES } from "../../i18n/locales";
 import { BackgroundActivitySettingsRow } from "./BackgroundActivitySettings";
+import { AntigravityCacheKeepaliveSettings } from "./AntigravityCacheKeepaliveSettings";
 import { AdvancedSettings } from "./AdvancedSettings";
 import { PullRequestLinksOpenInAppSetting } from "./IntegrationsSettings";
 import { StorageCleanupSections } from "./StorageSettings";
@@ -1276,6 +1277,8 @@ export function GeneralSettingsPanel() {
           }
         />
       </SettingsSection>
+
+      <AntigravityCacheKeepaliveSettings />
     </SettingsPageContainer>
   );
 }

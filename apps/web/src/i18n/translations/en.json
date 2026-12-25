@@ -8263,7 +8263,11 @@
           [
             "term",
             "select",
-            { "cr": "change request", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "change request",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8272,7 +8276,11 @@
           [
             "term",
             "select",
-            { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "change requests",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -13418,7 +13426,17 @@
   "ec4bf0bce12d6b9c": "Linking...",
   "3e42814d5a07cf27": "Link",
   "2fa87a620c5db1e0": "Link pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " wants to merge into ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " wants to merge into ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Could not save maintainer access",
   "0132728080519974": [
     "Failed to copy ",
@@ -15098,7 +15116,14 @@
   "90084d8fffa782d8": "Linked by you",
   "d7ed527e069220cf": "Created from this thread",
   "8f6d43742110dd63": "Linked by the agent",
-  "a3d03da7c8b9912e": ["linked", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "linked",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Found in the stack",
   "edd5611a96a67013": "Dismissed",
   "3d6039f3e56f6448": "Waiting for host state",
@@ -15130,10 +15155,24 @@
   "5f029a6440de2840": "Linked items unavailable",
   "f4c3f09d10b451b3": "The thread's environment is not available.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " linked"], "other": [["count"], " linked"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " linked"],
+        "other": [["count"], " linked"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " open"], "other": [["count"], " open"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " open"],
+        "other": [["count"], " open"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Watching: the agent wakes when checks finish, someone comments, or the branch conflicts",
   "15a560968264b0ed": "Open",
@@ -15643,6 +15682,23 @@
   "b35256ca61016104": "Add source",
   "52814dd6f7d0a15c": "Add hub",
   "27b770d3402abfa2": "Advanced",
+  "ce932b2eeb714547": "Off (manual only)",
+  "270cccdc170c4edc": "While subagents run",
+  "93b93b84e54cd805": "Always (up to limit)",
+  "bcba6621c6fe1629": "Antigravity prompt cache panel",
+  "d1cd4a78180718af": "Reset default auto-ping mode",
+  "96d70af6198fb476": "Default auto-ping mode",
+  "0d94102424cb1306": "Reset ping lead time to default",
+  "7fb448f158c31b33": "Ping lead seconds",
+  "3b3d03a64280fc10": "Reset max auto-pings to default",
+  "5c7dd024c8460548": "Max consecutive auto-pings",
+  "1b40906b43ec24d9": "Reset ping message to default",
+  "110180366383f7e3": "Keepalive ping message",
+  "06c4b4ab6a4d601d": "Show a 5-minute warm-cache timer with manual and automatic keepalive pings in the thread details panel for Antigravity threads.",
+  "867f34f6d8854b0a": "Default auto-ping mode for Antigravity threads. You can also override it per thread in the right panel.",
+  "48213cdaa2252d25": "How many seconds before the 5-minute window expires to send an automatic keepalive ping.",
+  "66d6f6dec28f4f0f": "Maximum consecutive automatic pings in Always mode before waiting for your next message. Set to 0 for unlimited.",
+  "a8af95f85b3448c0": "Message sent to the chat for manual and automatic keepalive pings. Blank falls back to the default prompt.",
   "2f0c483a5aea8b35": "Artwork",
   "e1ade8e1d15f6e0d": "Nightly artwork",
   "e37677a15b1dc4dc": "Dev artwork",
@@ -15824,7 +15880,16 @@
   "e05df18a60c4310e": "Shared policy",
   "1a242d5421628927": "Controls whether background work may run after a subscribed interval fires.",
   "77fdf9a4e5c0285d": "Refresh remote branch status in the background.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "second", "other": "seconds" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "second",
+        "other": "seconds"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Provider health interval",
   "bae66b38e31db722": "Refresh provider availability, versions, and auth state. Model catalog updates follow Provider update checks.",
   "4105164e21ea3baf": "Host power monitor",
@@ -17320,6 +17385,38 @@
   "4ca899fc9f087a9e": "Group",
   "a8719ef28bc70f35": "When",
   "f6000f71c73b475d": "Always",
+  "3a2ce0ad919c720d": "Could not send cache ping",
+  "0325345a208bc875": "Active",
+  "74dee61f208a04b1": "Cold",
+  "4eee110446d294a6": "Cooling",
+  "f08f8283d845532b": "Warm",
+  "8062974976f47543": "Sending keepalive ping…",
+  "1caf94480f00c813": "Agent working. Cache stays warm.",
+  "70f4d2d3b365c9dd": "Paused while waiting for approval or input",
+  "f849653a5135c9f3": [
+    "Waiting on ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " subagent"],
+        "other": [["count"], " subagents"]
+      }
+    ],
+    " · ping in ",
+    ["nextPingIn"]
+  ],
+  "40fac58b2fff0bfe": ["Auto-ping in ", ["nextPingIn"], " (", ["used"], "/", ["maxPings"], ")"],
+  "b26aaa8e7f1954b9": ["Auto-ping in ", ["nextPingIn"]],
+  "d59f3f8f629e7d30": "Auto-pings automatically while subagents run",
+  "e7de24cae4f7b3eb": ["Auto-ping limit reached (", ["used"], "/", ["maxPings"], ")"],
+  "1290a7ed80d6f776": "Window elapsed. Send a turn or ping to warm.",
+  "0dd77946a5932c64": "Prompt cache",
+  "97199cfe435b3beb": "Send cache warmup ping",
+  "add844f20aa4503c": "Auto-ping mode",
+  "35bc5f944c1c9f0d": "Ping",
+  "5f8faca2d3a826a6": "Send a keepalive ping to keep the 5-minute cache warm",
+  "e1d35cc404279440": "Auto-ping",
   "43f352fb68f0096a": "When expression",
   "9ccdc3db777ed5db": ["Edit shortcut for ", ["command"], ": ", ["shortcut"]],
   "5cc061b32f25fe0a": "Unassigned",
@@ -21033,6 +21130,13 @@
   "e53926e46882fb86": "notification toast popup completion input approval failure",
   "5ac8ffe5a0115823": "locale translation english deutsch german español spanish français french português portuguese brasil brazilian chinese 中文 japanese 日本語 korean 한국어 russian русский swedish svenska sprache idioma langue 语言 言語 언어 язык",
   "c07429ef849c64c3": "timestamp clock locale system browser os 12 hour 24 hour",
+  "de29faf79533085e": "Antigravity prompt cache",
+  "7362550be8283b5c": "gemini antigravity cache warm timer keepalive ping 5 minutes subagents",
+  "5fe44df9c20b1278": "prompt cache antigravity gemini auto ping subagents always off",
+  "0948e610e9dac1b9": "Ping before expiry",
+  "e16dbcee240675c1": "prompt cache antigravity gemini lead seconds timer warmup",
+  "6c793c0fcc9e8baa": "prompt cache antigravity gemini ping limit cap always",
+  "8ac3b0bc92330b32": "prompt cache antigravity gemini ping text message",
   "91e5a5c66217e7d0": "output token paragraph buffered wait turn legacy",
   "70b8c36ffa9244b8": "diff ignore spaces edits default",
   "3d6868c98d7d9bc1": "collapsed expanded collapse expand files pull request pr code tab",
@@ -23419,8 +23523,23 @@
   "a0a40e4f3b7652dd": [["label"], " entries"],
   "6bfbb7478e35f0f6": "dictionary",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" ", "via", " ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " ",
+        "via",
+        " ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Couldn't insert skill instructions. Choose a complete, readable local skill file.",
   "c626556267b04869": "Dictation wasn’t sent. Secure or remove the keys in the original draft, then send again.",
@@ -23444,11 +23563,21 @@
     " owner in Source control settings."
   ],
   "a21254b9f28477f8": [["label"], " account for ", ["repository"]],
-  "ee6b90e6f14ca6b5": ["Default (", { "t": "RedactedLogin", "i": 1 }, ")"],
+  "ee6b90e6f14ca6b5": [
+    "Default (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
   "affaa9baf4210546": "Default",
   "9074ac3bf0bf490a": [
     "This login is no longer signed in, so ",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " uses the default account."
   ],
   "4e1b110c75783939": "Clear override",
