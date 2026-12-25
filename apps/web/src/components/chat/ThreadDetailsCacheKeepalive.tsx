@@ -239,18 +239,18 @@ export function ThreadDetailsCacheKeepalive(props: {
       hintText = gt`Waiting on ${plural(
         { count },
         { one: part`${{ count }} subagent`, other: part`${{ count }} subagents` },
-      )} · ping in ${{ nextPingIn }}`;
+      )} · next in ${{ nextPingIn }}`;
     } else if (maxPings > 0) {
       const used = keepaliveState.consecutiveAutoPings;
-      hintText = gt`Auto-ping in ${{ nextPingIn }} (${{ used }}/${{ maxPings }})`;
+      hintText = gt`Next in ${{ nextPingIn }} · ${{ used }}/${{ maxPings }}`;
     } else {
-      hintText = gt`Auto-ping in ${{ nextPingIn }}`;
+      hintText = gt`Next in ${{ nextPingIn }}`;
     }
   } else if (evaluation.autoPingSkipReason === "no_subagents") {
-    hintText = gt`Auto-pings automatically while subagents run`;
+    hintText = gt`Triggers while subagents run`;
   } else if (evaluation.autoPingSkipReason === "cap_reached") {
     const used = keepaliveState.consecutiveAutoPings;
-    hintText = gt`Auto-ping limit reached (${{ used }}/${{ maxPings }})`;
+    hintText = gt`Limit reached (${{ used }}/${{ maxPings }})`;
   } else if (evaluation.phase === "cold") {
     hintText = gt`Window elapsed. Send a turn or ping to warm.`;
   }

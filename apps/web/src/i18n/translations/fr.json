@@ -17687,7 +17687,7 @@
   "f8871d27c278ddde": "Send a message to start the 5-minute cache timer.",
   "1caf94480f00c813": "Agent working. Cache stays warm.",
   "70f4d2d3b365c9dd": "Paused while waiting for approval or input",
-  "f849653a5135c9f3": [
+  "390b17db6769f028": [
     "Waiting on ",
     [
       "count",
@@ -17697,13 +17697,13 @@
         "other": [["count"], " subagents"]
       }
     ],
-    " · ping in ",
+    " · next in ",
     ["nextPingIn"]
   ],
-  "40fac58b2fff0bfe": ["Auto-ping in ", ["nextPingIn"], " (", ["used"], "/", ["maxPings"], ")"],
-  "b26aaa8e7f1954b9": ["Auto-ping in ", ["nextPingIn"]],
-  "d59f3f8f629e7d30": "Auto-pings automatically while subagents run",
-  "e7de24cae4f7b3eb": ["Auto-ping limit reached (", ["used"], "/", ["maxPings"], ")"],
+  "204dde85dfc43fda": ["Next in ", ["nextPingIn"], " · ", ["used"], "/", ["maxPings"]],
+  "c197a726ffbe2648": ["Next in ", ["nextPingIn"]],
+  "9c3695b4a26f1eb2": "Triggers while subagents run",
+  "54b3bc5adcc0a66f": ["Limit reached (", ["used"], "/", ["maxPings"], ")"],
   "1290a7ed80d6f776": "Window elapsed. Send a turn or ping to warm.",
   "0dd77946a5932c64": "Prompt cache",
   "97199cfe435b3beb": "Send cache warmup ping",
