@@ -18,7 +18,7 @@ import {
   EMPTY_THREAD_KEEPALIVE_STATE,
   evaluateAntigravityCacheKeepalive,
   hasNewUserMessageSinceLastPing,
-  isAntigravityProvider,
+  isCacheKeepaliveProviderEnabled,
   resolveKeepalivePingText,
   resolveThreadProviderInstanceId,
   type ThreadCacheKeepaliveRuntimeState,
@@ -230,7 +230,15 @@ export function startAntigravityCacheKeepaliveWatcher(
       const providers =
         registry.get(serverEnvironment.providersValueAtom(thread.environmentId)) ??
         EMPTY_SERVER_PROVIDERS;
-      if (!isAntigravityProvider(providers, resolveThreadProviderInstanceId(thread))) continue;
+      if (
+        !isCacheKeepaliveProviderEnabled(
+          providers,
+          resolveThreadProviderInstanceId(thread),
+          settings.antigravityCacheKeepaliveDrivers,
+        )
+      ) {
+        continue;
+      }
 
       const ref = scopeThreadRef(thread.environmentId, thread.id);
       const key = scopedThreadKey(ref);

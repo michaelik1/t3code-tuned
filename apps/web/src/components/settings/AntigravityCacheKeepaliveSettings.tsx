@@ -1,5 +1,7 @@
+import { useAtomValue } from "@effect/atom-react";
 import {
   AntigravityCacheKeepaliveMode,
+  DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_DRIVERS,
   DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_LEAD_SECONDS,
   DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_MAX_PINGS,
   DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_MESSAGE,
@@ -7,21 +9,31 @@ import {
   MAX_ANTIGRAVITY_CACHE_KEEPALIVE_LEAD_SECONDS,
   MAX_ANTIGRAVITY_CACHE_KEEPALIVE_MAX_PINGS,
   MIN_ANTIGRAVITY_CACHE_KEEPALIVE_LEAD_SECONDS,
+  PROMPT_CACHE_KEEPALIVE_ALL_DRIVERS,
+  PROVIDER_DISPLAY_NAMES,
+  ProviderDriverKind,
   type AntigravityCacheKeepaliveMode as AntigravityCacheKeepaliveModeType,
 } from "@t3tools/contracts";
 import * as Schema from "effect/Schema";
 import { msg, T, useGT, useMessages } from "gt-react";
+import { useRef } from "react";
 
 import { getClientSettings, useClientSettings } from "../../hooks/useSettings";
+import { primaryServerProvidersAtom } from "../../state/server";
+import {
+  isCacheKeepaliveAllDrivers,
+  toggleCacheKeepaliveDriver,
+} from "../chat/antigravityCacheKeepalive.logic";
 import {
   resolveThreadDetailsVisibility,
   setThreadDetailsItem,
   THREAD_DETAILS_ITEMS,
 } from "../chat/threadDetailsItems";
-import { DraftInput } from "../ui/draft-input";
+import { Button } from "../ui/button";
 import { NumberField, NumberFieldGroup, NumberFieldInput } from "../ui/number-field";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { Switch } from "../ui/switch";
+import { Textarea } from "../ui/textarea";
 import { commitNumberFieldOnEnter } from "./commitNumberFieldOnEnter";
 import { SettingResetButton, SettingsRow, SettingsSection } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
@@ -35,11 +47,31 @@ const MODE_LABELS: Record<AntigravityCacheKeepaliveModeType, string> = {
   always: msg("Always (up to limit)"),
 };
 
+const CORE_DRIVERS: ReadonlyArray<string> = [
+  ProviderDriverKind.make("antigravity"),
+  ProviderDriverKind.make("claudeAgent"),
+  ProviderDriverKind.make("codex"),
+];
+
 const isKeepaliveMode = Schema.is(AntigravityCacheKeepaliveMode);
 
 const CACHE_KEEPALIVE_DETAILS_ITEM = THREAD_DETAILS_ITEMS.find(
   (item) => item.id === "cacheKeepalive",
 )!;
+
+function isDefaultDrivers(drivers: ReadonlyArray<string>): boolean {
+  return (
+    drivers.length === DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_DRIVERS.length &&
+    drivers.every((driver, index) => driver === DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_DRIVERS[index])
+  );
+}
+
+function driverDisplayName(driver: string, fallbackName?: string): string {
+  const known = PROVIDER_DISPLAY_NAMES[ProviderDriverKind.make(driver)];
+  if (known) return known;
+  if (fallbackName && fallbackName.trim().length > 0) return fallbackName;
+  return driver;
+}
 
 export function AntigravityCacheKeepaliveSettings() {
   const gt = useGT();
@@ -47,14 +79,38 @@ export function AntigravityCacheKeepaliveSettings() {
   const setting = useSearchableSetting();
   const updateSettings = useUpdateScopedSettings();
   const visible = useClientSettings(resolveThreadDetailsVisibility);
+  const enabledDrivers = useClientSettings((settings) => settings.antigravityCacheKeepaliveDrivers);
   const mode = useClientSettings((settings) => settings.antigravityCacheKeepaliveMode);
   const leadSeconds = useClientSettings(
     (settings) => settings.antigravityCacheKeepaliveLeadSeconds,
   );
   const maxPings = useClientSettings((settings) => settings.antigravityCacheKeepaliveMaxPings);
   const pingMessage = useClientSettings((settings) => settings.antigravityCacheKeepaliveMessage);
+  const primaryProviders = useAtomValue(primaryServerProvidersAtom);
+  const editedMessage = useRef(false);
 
   const enabled = visible.cacheKeepalive;
+  const allSelected = isCacheKeepaliveAllDrivers(enabledDrivers);
+
+  const driverOptions: Array<{ readonly driver: string; readonly label: string }> = [];
+  const seenDrivers = new Set<string>();
+  for (const driver of CORE_DRIVERS) {
+    seenDrivers.add(driver);
+    driverOptions.push({ driver, label: driverDisplayName(driver) });
+  }
+  for (const provider of primaryProviders) {
+    if (seenDrivers.has(provider.driver)) continue;
+    seenDrivers.add(provider.driver);
+    driverOptions.push({
+      driver: provider.driver,
+      label: driverDisplayName(provider.driver, provider.displayName ?? undefined),
+    });
+  }
+  for (const driver of enabledDrivers) {
+    if (driver === PROMPT_CACHE_KEEPALIVE_ALL_DRIVERS || seenDrivers.has(driver)) continue;
+    seenDrivers.add(driver);
+    driverOptions.push({ driver, label: driverDisplayName(driver) });
+  }
 
   return (
     <SettingsSection id="prompt-cache" title={gt`Prompt cache`}>
@@ -63,7 +119,7 @@ export function AntigravityCacheKeepaliveSettings() {
         description={
           <T>
             Show a 5-minute warm-cache timer with manual and automatic keepalive pings in the thread
-            details panel for Antigravity threads.
+            details panel for selected providers.
           </T>
         }
         control={
@@ -78,7 +134,7 @@ export function AntigravityCacheKeepaliveSettings() {
                 ),
               })
             }
-            aria-label={gt`Antigravity prompt cache panel`}
+            aria-label={gt`Prompt cache panel`}
           />
         }
       />
@@ -86,11 +142,72 @@ export function AntigravityCacheKeepaliveSettings() {
       {enabled ? (
         <>
           <SettingsRow
+            {...setting("antigravity-cache-keepalive-providers")}
+            description={
+              <T>
+                Choose which providers show the prompt cache timer and receive automatic keepalive
+                pings.
+              </T>
+            }
+            resetAction={
+              !isDefaultDrivers(enabledDrivers) ? (
+                <SettingResetButton
+                  ariaLabel={gt`Reset enabled providers to default`}
+                  onClick={() =>
+                    updateSettings({
+                      antigravityCacheKeepaliveDrivers: [
+                        ...DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_DRIVERS,
+                      ],
+                    })
+                  }
+                />
+              ) : null
+            }
+          >
+            <div className="mt-2.5 flex flex-wrap gap-1.5 pb-3">
+              <Button
+                size="xs"
+                variant={allSelected ? "default" : "outline"}
+                aria-pressed={allSelected}
+                onClick={() =>
+                  updateSettings({
+                    antigravityCacheKeepaliveDrivers: allSelected
+                      ? [...DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_DRIVERS]
+                      : [PROMPT_CACHE_KEEPALIVE_ALL_DRIVERS],
+                  })
+                }
+              >
+                <T>All providers</T>
+              </Button>
+              {driverOptions.map((option) => {
+                const selected = !allSelected && enabledDrivers.includes(option.driver);
+                return (
+                  <Button
+                    key={option.driver}
+                    size="xs"
+                    variant={selected ? "default" : "outline"}
+                    aria-pressed={selected}
+                    onClick={() =>
+                      updateSettings({
+                        antigravityCacheKeepaliveDrivers: [
+                          ...toggleCacheKeepaliveDriver(enabledDrivers, option.driver),
+                        ],
+                      })
+                    }
+                  >
+                    {option.label}
+                  </Button>
+                );
+              })}
+            </div>
+          </SettingsRow>
+
+          <SettingsRow
             {...setting("antigravity-cache-keepalive-mode")}
             description={
               <T>
-                Default auto-ping mode for Antigravity threads. You can also override it per thread
-                in the right panel.
+                Default auto-ping mode for enabled providers. You can also override it per thread in
+                the right panel.
               </T>
             }
             resetAction={
@@ -240,25 +357,31 @@ export function AntigravityCacheKeepaliveSettings() {
                 />
               ) : null
             }
-            control={
-              <div className="w-full sm:w-72">
-                <DraftInput
-                  size="sm"
-                  value={pingMessage}
-                  placeholder={DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_MESSAGE}
-                  aria-label={gt`Keepalive ping message`}
-                  onCommit={(nextValue) => {
-                    const trimmed = nextValue.trim();
-                    const resolved =
-                      trimmed.length > 0 ? trimmed : DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_MESSAGE;
-                    if (resolved !== pingMessage) {
-                      updateSettings({ antigravityCacheKeepaliveMessage: resolved });
-                    }
-                  }}
-                />
-              </div>
-            }
-          />
+          >
+            <div className="mt-3 max-w-2xl pb-3.5">
+              <Textarea
+                key={pingMessage}
+                dir="auto"
+                rows={4}
+                defaultValue={pingMessage}
+                placeholder={DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_MESSAGE}
+                aria-label={gt`Keepalive ping message`}
+                onChange={() => {
+                  editedMessage.current = true;
+                }}
+                onBlur={(event) => {
+                  if (!editedMessage.current) return;
+                  editedMessage.current = false;
+                  const trimmed = event.target.value.trim();
+                  const resolved =
+                    trimmed.length > 0 ? trimmed : DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_MESSAGE;
+                  if (resolved !== pingMessage) {
+                    updateSettings({ antigravityCacheKeepaliveMessage: resolved });
+                  }
+                }}
+              />
+            </div>
+          </SettingsRow>
         </>
       ) : null}
     </SettingsSection>

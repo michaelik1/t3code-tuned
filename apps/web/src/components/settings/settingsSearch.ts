@@ -907,15 +907,25 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "antigravity-cache-keepalive",
-    title: msg("Antigravity prompt cache"),
+    title: msg("Prompt cache panel"),
     to: "/settings/general",
-    searchTerms: [msg("gemini antigravity cache warm timer keepalive ping 5 minutes subagents")],
+    searchTerms: [
+      msg("gemini antigravity claude codex cache warm timer keepalive ping 5 minutes subagents"),
+    ],
+  },
+  {
+    id: "antigravity-cache-keepalive-providers",
+    title: msg("Enabled providers"),
+    to: "/settings/general",
+    searchTerms: [msg("prompt cache antigravity gemini claude codex all providers")],
   },
   {
     id: "antigravity-cache-keepalive-mode",
     title: msg("Default auto-ping mode"),
     to: "/settings/general",
-    searchTerms: [msg("prompt cache antigravity gemini auto ping subagents always off")],
+    searchTerms: [
+      msg("prompt cache antigravity gemini claude codex auto ping subagents always off"),
+    ],
   },
   {
     id: "antigravity-cache-keepalive-lead",

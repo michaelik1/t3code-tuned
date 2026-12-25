@@ -1,5 +1,6 @@
 import {
   ANTIGRAVITY_CACHE_TTL_MS,
+  PROMPT_CACHE_KEEPALIVE_ALL_DRIVERS,
   ProviderDriverKind,
   ProviderInstanceId,
   RunId,
@@ -12,8 +13,9 @@ import {
   evaluateAntigravityCacheKeepalive,
   formatCacheCountdown,
   hasNewUserMessageSinceLastPing,
-  isAntigravityProvider,
+  isCacheKeepaliveProviderEnabled,
   resolveKeepalivePingText,
+  toggleCacheKeepaliveDriver,
   type ThreadCacheKeepaliveRuntimeState,
 } from "./antigravityCacheKeepalive.logic";
 
@@ -42,17 +44,52 @@ function makeThread(
 }
 
 describe("antigravityCacheKeepalive.logic", () => {
-  it("detects antigravity provider instances by driver", () => {
+  it("matches selected provider drivers or all providers", () => {
+    const claudeDriver = ProviderDriverKind.make("claudeAgent");
+    const codexDriver = ProviderDriverKind.make("codex");
     const providers: ReadonlyArray<Pick<ServerProvider, "instanceId" | "driver">> = [
       {
         instanceId: ProviderInstanceId.make("agy_v2"),
         driver: ProviderDriverKind.make("antigravity"),
       },
-      { instanceId: ProviderInstanceId.make("codex_1"), driver: ProviderDriverKind.make("codex") },
+      { instanceId: ProviderInstanceId.make("claude_1"), driver: claudeDriver },
+      { instanceId: ProviderInstanceId.make("codex_1"), driver: codexDriver },
     ];
-    expect(isAntigravityProvider(providers, ProviderInstanceId.make("agy_v2"))).toBe(true);
-    expect(isAntigravityProvider(providers, ProviderInstanceId.make("codex_1"))).toBe(false);
-    expect(isAntigravityProvider(providers, null)).toBe(false);
+    expect(
+      isCacheKeepaliveProviderEnabled(providers, ProviderInstanceId.make("agy_v2"), [
+        "antigravity",
+      ]),
+    ).toBe(true);
+    expect(
+      isCacheKeepaliveProviderEnabled(providers, ProviderInstanceId.make("codex_1"), [
+        "antigravity",
+      ]),
+    ).toBe(false);
+    expect(
+      isCacheKeepaliveProviderEnabled(providers, ProviderInstanceId.make("claude_1"), [
+        "antigravity",
+        claudeDriver,
+      ]),
+    ).toBe(true);
+    expect(
+      isCacheKeepaliveProviderEnabled(providers, ProviderInstanceId.make("codex_1"), [
+        PROMPT_CACHE_KEEPALIVE_ALL_DRIVERS,
+      ]),
+    ).toBe(true);
+    expect(isCacheKeepaliveProviderEnabled(providers, null, ["*"])).toBe(false);
+    expect(isCacheKeepaliveProviderEnabled(providers, ProviderInstanceId.make("agy_v2"), [])).toBe(
+      false,
+    );
+
+    expect(toggleCacheKeepaliveDriver(["antigravity"], codexDriver)).toEqual([
+      "antigravity",
+      codexDriver,
+    ]);
+    expect(toggleCacheKeepaliveDriver(["antigravity", codexDriver], "antigravity")).toEqual([
+      codexDriver,
+    ]);
+    expect(toggleCacheKeepaliveDriver(["*"], claudeDriver)).toEqual([claudeDriver]);
+    expect(toggleCacheKeepaliveDriver(["antigravity"], "*")).toEqual(["*"]);
   });
 
   it("formats countdown as m:ss with ceiling seconds", () => {

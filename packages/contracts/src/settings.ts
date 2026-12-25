@@ -387,6 +387,8 @@ export const ScreenReaderAnnouncements = Schema.Literals(["status", "messages", 
 export type ScreenReaderAnnouncements = typeof ScreenReaderAnnouncements.Type;
 
 export const ANTIGRAVITY_CACHE_TTL_MS = 5 * 60 * 1000;
+export const PROMPT_CACHE_KEEPALIVE_ALL_DRIVERS = "*";
+export const DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_DRIVERS: ReadonlyArray<string> = ["antigravity"];
 export const MIN_ANTIGRAVITY_CACHE_KEEPALIVE_LEAD_SECONDS = 5;
 export const MAX_ANTIGRAVITY_CACHE_KEEPALIVE_LEAD_SECONDS = 120;
 export const DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_LEAD_SECONDS = 20;
@@ -675,6 +677,9 @@ export const ClientSettingsSchema = Schema.Struct({
   // Opt-in TeX typesetting in rendered Markdown. Off keeps math parsing and
   // KaTeX out of the render path entirely.
   mathRenderingEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
+  antigravityCacheKeepaliveDrivers: Schema.Array(Schema.String).pipe(
+    Schema.withDecodingDefault(Effect.succeed([...DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_DRIVERS])),
+  ),
   antigravityCacheKeepaliveMode: AntigravityCacheKeepaliveMode.pipe(
     Schema.withDecodingDefault(Effect.succeed(DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_MODE)),
   ),

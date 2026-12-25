@@ -1,6 +1,7 @@
 import {
   ANTIGRAVITY_CACHE_TTL_MS,
   DEFAULT_ANTIGRAVITY_CACHE_KEEPALIVE_MESSAGE,
+  PROMPT_CACHE_KEEPALIVE_ALL_DRIVERS,
   type AntigravityCacheKeepaliveMode,
   type ProviderInstanceId,
   type RunId,
@@ -77,14 +78,36 @@ export function resolveThreadProviderInstanceId(
   return thread.modelSelection?.instanceId ?? thread.providerInstanceId;
 }
 
-export function isAntigravityProvider(
+export function isCacheKeepaliveAllDrivers(enabledDrivers: ReadonlyArray<string>): boolean {
+  return enabledDrivers.includes(PROMPT_CACHE_KEEPALIVE_ALL_DRIVERS);
+}
+
+export function isCacheKeepaliveProviderEnabled(
   providers: ReadonlyArray<Pick<ServerProvider, "instanceId" | "driver">>,
   providerInstanceId: ProviderInstanceId | null | undefined,
+  enabledDrivers: ReadonlyArray<string>,
 ): boolean {
-  if (!providerInstanceId) return false;
-  return providers.some(
-    (provider) => provider.instanceId === providerInstanceId && provider.driver === "antigravity",
-  );
+  if (!providerInstanceId || enabledDrivers.length === 0) return false;
+  if (isCacheKeepaliveAllDrivers(enabledDrivers)) return true;
+  const provider = providers.find((candidate) => candidate.instanceId === providerInstanceId);
+  if (!provider) return false;
+  return enabledDrivers.includes(provider.driver);
+}
+
+export function toggleCacheKeepaliveDriver(
+  currentDrivers: ReadonlyArray<string>,
+  driver: string,
+): ReadonlyArray<string> {
+  if (driver === PROMPT_CACHE_KEEPALIVE_ALL_DRIVERS) {
+    return [PROMPT_CACHE_KEEPALIVE_ALL_DRIVERS];
+  }
+  if (isCacheKeepaliveAllDrivers(currentDrivers)) {
+    return [driver];
+  }
+  if (currentDrivers.includes(driver)) {
+    return currentDrivers.filter((candidate) => candidate !== driver);
+  }
+  return [...currentDrivers, driver];
 }
 
 export function resolveKeepalivePingText(configured: string): string {

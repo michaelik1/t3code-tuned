@@ -30,7 +30,7 @@ import { stackedThreadToast, toastManager } from "../ui/toast";
 import {
   evaluateAntigravityCacheKeepalive,
   formatCacheCountdown,
-  isAntigravityProvider,
+  isCacheKeepaliveProviderEnabled,
   isThreadRuntimeBusy,
   resolveThreadProviderInstanceId,
   type AntigravityCachePhase,
@@ -131,6 +131,7 @@ export function ThreadDetailsCacheKeepalive(props: {
     useAtomValue(serverEnvironment.providersValueAtom(props.environmentId)) ??
     EMPTY_SERVER_PROVIDERS;
   const canOperate = useEnvironmentScope(props.environmentId, AuthOrchestrationOperateScope);
+  const enabledDrivers = useClientSettings((settings) => settings.antigravityCacheKeepaliveDrivers);
   const defaultMode = useClientSettings((settings) => settings.antigravityCacheKeepaliveMode);
   const leadSeconds = useClientSettings(
     (settings) => settings.antigravityCacheKeepaliveLeadSeconds,
@@ -138,18 +139,26 @@ export function ThreadDetailsCacheKeepalive(props: {
   const maxPings = useClientSettings((settings) => settings.antigravityCacheKeepaliveMaxPings);
   const keepaliveState = useThreadCacheKeepaliveState(threadRef);
 
-  const isAntigravity =
-    thread !== null && isAntigravityProvider(providers, resolveThreadProviderInstanceId(thread));
+  const isEnabledForProvider =
+    thread !== null &&
+    isCacheKeepaliveProviderEnabled(
+      providers,
+      resolveThreadProviderInstanceId(thread),
+      enabledDrivers,
+    );
   const completedAtMs =
     thread?.latestRun?.completedAt != null ? Date.parse(thread.latestRun.completedAt) : Number.NaN;
   const expiresAtMs =
-    isAntigravity && thread !== null && !isThreadRuntimeBusy(thread) && !Number.isNaN(completedAtMs)
+    isEnabledForProvider &&
+    thread !== null &&
+    !isThreadRuntimeBusy(thread) &&
+    !Number.isNaN(completedAtMs)
       ? completedAtMs + ANTIGRAVITY_CACHE_TTL_MS
       : null;
 
   const nowMs = useCountdownNowMs(expiresAtMs);
 
-  if (!isAntigravity || thread === null) return null;
+  if (!isEnabledForProvider || thread === null) return null;
 
   const evaluation = evaluateAntigravityCacheKeepalive({
     thread,
