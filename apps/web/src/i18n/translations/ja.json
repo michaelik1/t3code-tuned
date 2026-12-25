@@ -16746,6 +16746,7 @@
   "4eee110446d294a6": "Cooling",
   "f08f8283d845532b": "Warm",
   "8062974976f47543": "Sending keepalive ping…",
+  "f8871d27c278ddde": "Send a message to start the 5-minute cache timer.",
   "1caf94480f00c813": "Agent working. Cache stays warm.",
   "70f4d2d3b365c9dd": "Paused while waiting for approval or input",
   "f849653a5135c9f3": [

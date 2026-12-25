@@ -354,13 +354,14 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
             visible.context && props.usage.contextWindow ? (
               <ThreadDetailsContext usage={props.usage.contextWindow} />
             ) : null,
-          cacheKeepalive:
-            !props.draftId && visible.cacheKeepalive ? (
-              <ThreadDetailsCacheKeepalive
-                environmentId={props.environmentId}
-                threadId={props.threadId}
-              />
-            ) : null,
+          cacheKeepalive: visible.cacheKeepalive ? (
+            <ThreadDetailsCacheKeepalive
+              environmentId={props.environmentId}
+              threadId={props.threadId}
+              providerInstanceId={props.usage.providerInstanceId}
+              isServerThread={props.isServerThread}
+            />
+          ) : null,
           machineLoad: visible.machineLoad ? (
             <ThreadDetailsMachineLoad environmentId={props.environmentId} />
           ) : null,

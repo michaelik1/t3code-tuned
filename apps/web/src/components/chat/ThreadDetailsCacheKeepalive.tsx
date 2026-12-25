@@ -8,6 +8,7 @@ import {
   AuthOrchestrationOperateScope,
   type AntigravityCacheKeepaliveMode as AntigravityCacheKeepaliveModeType,
   type EnvironmentId,
+  type ProviderInstanceId,
   type ThreadId,
 } from "@t3tools/contracts";
 import * as Schema from "effect/Schema";
@@ -122,11 +123,13 @@ const PHASE_BAR_CLASS: Record<AntigravityCachePhase, string> = {
 export function ThreadDetailsCacheKeepalive(props: {
   readonly environmentId: EnvironmentId;
   readonly threadId: ThreadId;
+  readonly providerInstanceId: ProviderInstanceId | null;
+  readonly isServerThread: boolean;
 }) {
   const gt = useGT();
   const m = useMessages();
   const threadRef = scopeThreadRef(props.environmentId, props.threadId);
-  const thread = useQuietThreadShell(threadRef);
+  const thread = useQuietThreadShell(props.isServerThread ? threadRef : null);
   const providers =
     useAtomValue(serverEnvironment.providersValueAtom(props.environmentId)) ??
     EMPTY_SERVER_PROVIDERS;
@@ -139,13 +142,13 @@ export function ThreadDetailsCacheKeepalive(props: {
   const maxPings = useClientSettings((settings) => settings.antigravityCacheKeepaliveMaxPings);
   const keepaliveState = useThreadCacheKeepaliveState(threadRef);
 
-  const isEnabledForProvider =
-    thread !== null &&
-    isCacheKeepaliveProviderEnabled(
-      providers,
-      resolveThreadProviderInstanceId(thread),
-      enabledDrivers,
-    );
+  const activeProviderInstanceId =
+    props.providerInstanceId ?? (thread !== null ? resolveThreadProviderInstanceId(thread) : null);
+  const isEnabledForProvider = isCacheKeepaliveProviderEnabled(
+    providers,
+    activeProviderInstanceId,
+    enabledDrivers,
+  );
   const completedAtMs =
     thread?.latestRun?.completedAt != null ? Date.parse(thread.latestRun.completedAt) : Number.NaN;
   const expiresAtMs =
@@ -158,21 +161,28 @@ export function ThreadDetailsCacheKeepalive(props: {
 
   const nowMs = useCountdownNowMs(expiresAtMs);
 
-  if (!isEnabledForProvider || thread === null) return null;
+  if (!isEnabledForProvider) return null;
 
   const evaluation = evaluateAntigravityCacheKeepalive({
-    thread,
+    thread: thread ?? {
+      latestRun: null,
+      runtime: null,
+      remoteWorking: false,
+      hasPendingApprovals: false,
+      hasPendingUserInput: false,
+      pendingSubagentRequest: null,
+      runningSubagentCount: 0,
+    },
     state: keepaliveState,
     defaultMode,
     leadSeconds,
     maxPings,
     nowMs,
-    canOperate,
+    canOperate: props.isServerThread && canOperate,
   });
 
-  if (evaluation.phase === "none") return null;
-
   const handleManualPing = async () => {
+    if (!props.isServerThread) return;
     const result = await sendAntigravityCachePing(threadRef, { kind: "manual" });
     if (!result.ok && result.reason === "error") {
       toastManager.add(
@@ -193,14 +203,16 @@ export function ThreadDetailsCacheKeepalive(props: {
   const statusLabel =
     evaluation.phase === "active"
       ? gt`Active`
-      : evaluation.phase === "cold"
-        ? gt`Cold`
-        : evaluation.phase === "expiring"
-          ? gt`Cooling`
-          : gt`Warm`;
+      : evaluation.phase === "none"
+        ? gt`Idle`
+        : evaluation.phase === "cold"
+          ? gt`Cold`
+          : evaluation.phase === "expiring"
+            ? gt`Cooling`
+            : gt`Warm`;
 
   const countdownLabel =
-    evaluation.phase === "active"
+    evaluation.phase === "active" || evaluation.phase === "none"
       ? formatCacheCountdown(ANTIGRAVITY_CACHE_TTL_MS)
       : formatCacheCountdown(evaluation.remainingMs);
 
@@ -212,6 +224,8 @@ export function ThreadDetailsCacheKeepalive(props: {
   let hintText: string | null = null;
   if (keepaliveState.sending) {
     hintText = gt`Sending keepalive ping…`;
+  } else if (evaluation.phase === "none") {
+    hintText = gt`Send a message to start the 5-minute cache timer.`;
   } else if (evaluation.phase === "active") {
     hintText = gt`Agent working. Cache stays warm.`;
   } else if (evaluation.autoPingSkipReason === "approval_or_input") {
