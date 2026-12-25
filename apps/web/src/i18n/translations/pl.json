@@ -3275,6 +3275,7 @@
       }
     ]
   ],
+  "ffc2b00f9b120d74": "Checked usage limits",
   "7b7048dd26546035": [
     [
       "count",
@@ -24016,6 +24017,8 @@
   "5adbe01453656c71": "Okres użycia",
   "8751a5e7387b6e20": "Metryka użycia",
   "5261e23d30fab800": "Odśwież limity",
+  "6ae8930a4ecc8e6c": "Collapse usage limits",
+  "7436c15816859ec9": "Expand usage limits",
   "956bbf714c7aa12a": "Odśwież użycie",
   "d2da9b34a4ad54f6": "Połącz środowisko, aby zobaczyć limity.",
   "7c77c69eb7aa0d05": "Połącz środowisko, aby zobaczyć użycie.",
