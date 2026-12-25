@@ -37,7 +37,6 @@ import {
   type AntigravityCachePhase,
 } from "./antigravityCacheKeepalive.logic";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
-import { THREAD_DETAILS_PANEL_ICON_CLASS } from "./threadDetailsPanelStyles";
 import { ThreadDetailsSection } from "./ThreadDetailsSection";
 
 const MODE_LABELS: Record<AntigravityCacheKeepaliveModeType, string> = {
@@ -265,14 +264,13 @@ export function ThreadDetailsCacheKeepalive(props: {
         <SharedTooltipTrigger
           render={
             <ThreadDetailsControl
-              size="xs"
-              variant="ghost"
-              part="secondary"
+              part="meta"
+              tone="primary"
               disabled={!evaluation.canManualPing}
               onClick={() => void handleManualPing()}
               aria-label={gt`Send cache warmup ping`}
             >
-              <SendHorizontalIcon className={THREAD_DETAILS_PANEL_ICON_CLASS} aria-hidden />
+              <SendHorizontalIcon className="size-3" aria-hidden />
               <span>
                 <T>Ping</T>
               </span>
@@ -320,24 +318,22 @@ export function ThreadDetailsCacheKeepalive(props: {
           ) : null}
         </div>
 
-        <div className="flex items-center justify-between gap-2 pt-0.5">
-          <span className="text-2xs text-muted-foreground">
+        <div className="flex min-w-0 items-center justify-between gap-2 pt-0.5">
+          <span className="truncate text-2xs text-muted-foreground">
             <T>Auto-ping</T>
           </span>
-          <div className="w-28">
-            <Select value={evaluation.effectiveMode} onValueChange={handleModeChange}>
-              <SelectTrigger size="sm" aria-label={gt`Auto-ping mode`}>
-                <SelectValue>{m(MODE_LABELS[evaluation.effectiveMode])}</SelectValue>
-              </SelectTrigger>
-              <SelectPopup align="end" alignItemWithTrigger={false}>
-                {AntigravityCacheKeepaliveMode.literals.map((mode) => (
-                  <SelectItem hideIndicator key={mode} value={mode}>
-                    {m(MODE_LABELS[mode])}
-                  </SelectItem>
-                ))}
-              </SelectPopup>
-            </Select>
-          </div>
+          <Select value={evaluation.effectiveMode} onValueChange={handleModeChange}>
+            <SelectTrigger variant="ghost" size="xs" aria-label={gt`Auto-ping mode`}>
+              <SelectValue>{m(MODE_LABELS[evaluation.effectiveMode])}</SelectValue>
+            </SelectTrigger>
+            <SelectPopup align="end" alignItemWithTrigger={false}>
+              {AntigravityCacheKeepaliveMode.literals.map((mode) => (
+                <SelectItem hideIndicator key={mode} value={mode}>
+                  {m(MODE_LABELS[mode])}
+                </SelectItem>
+              ))}
+            </SelectPopup>
+          </Select>
         </div>
 
         {hintText !== null ? (
