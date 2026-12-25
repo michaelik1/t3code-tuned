@@ -254,7 +254,7 @@ Every `patch/*` branch appends a concise `### Branch Notes: patch/<name>` subsec
 
 ### Branch Notes: `release`
 
-- **Purpose:** Integration branch combining all active `patch/*` branches on top of `main` (`v0.1.17`) for publishing patched desktop releases (`v0.1.17-patch.3.2`).
+- **Purpose:** Integration branch combining all active `patch/*` branches on top of `main` (`v0.1.17`) for publishing patched desktop releases (`v0.1.17-patch.3.3`).
 - **Merged patch branches:**
   1. `patch/custom-updater` — `<upstream>-patch.<major>.<minor>` semver, Electron auto-updater (locked to Stable track), and `michaelik1/t3code-tuned` CLI/SSH release URLs & install scripts.
   2. `patch/usage-limits` — `t3_usage_limits` MCP tool, native UI presentation, and `agentContextBudget.json` budget (`mcpToolListJsonBytes: 65469`).
@@ -263,4 +263,5 @@ Every `patch/*` branch appends a concise `### Branch Notes: patch/<name>` subsec
   5. `patch/codex-windowsapps-repair` — auto-repairs stale `WindowsApps\OpenAI.Codex_*` paths in `~/.codex/config.toml` and `openai-bundled` `.mcp.json` files on Windows so Computer Use / Skydive (`cua_repl`, `node_repl`, `notify`) keep working after Store updates.
   6. `patch/blue-image-chip` — restores the blue `--context-chip-image` accent on `ImageChipButton` in the composer and chat timeline.
   7. `patch/usage-bars` — unifies Thread Details usage limits with thin `UsageRow` bars, 1px pace ticks, default-open groups, `5h · Weekly` collapsed summary, and a 1-click refresh button.
-  8. `patch/dev-custom-ci` — `patch-release.json`, `RELEASE_NOTES.md`, and multi-platform desktop-only GitHub Actions release workflow.
+  8. `patch/antigravity-cache-keepalive` — opt-in 5-minute prompt-cache countdown and manual/automatic keepalive ping card in Thread Details with per-provider filtering (defaults to Antigravity), per-thread `Off` / `Subagents` / `Always` modes, and background watcher while waiting on subagents.
+  9. `patch/dev-custom-ci` — `patch-release.json`, `RELEASE_NOTES.md`, and multi-platform desktop-only GitHub Actions release workflow.

@@ -7838,7 +7838,15 @@
       "plural",
       {
         "other": [
-          ["term", "select", { "cr": "변경 요청", "mr": "병합 요청", "other": "풀 리퀘스트" }],
+          [
+            "term",
+            "select",
+            {
+              "cr": "변경 요청",
+              "mr": "병합 요청",
+              "other": "풀 리퀘스트"
+            }
+          ],
           " ",
           ["count"],
           "개"
@@ -12891,9 +12899,15 @@
   "3e42814d5a07cf27": "연결",
   "2fa87a620c5db1e0": "풀 리퀘스트 연결",
   "d623762e04508b76": [
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " 님이 ",
-    { "i": 2, "v": "v" },
+    {
+      "i": 2,
+      "v": "v"
+    },
     "(으)로 병합하려고 합니다"
   ],
   "0c29d9cc83d6b7a4": "관리자 액세스를 저장할 수 없습니다",
@@ -14442,7 +14456,14 @@
   "90084d8fffa782d8": "내가 연결함",
   "d7ed527e069220cf": "이 스레드에서 생성됨",
   "8f6d43742110dd63": "에이전트가 연결함",
-  "a3d03da7c8b9912e": [{ "i": 1, "v": "v" }, " ", "연결됨"],
+  "a3d03da7c8b9912e": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    "연결됨"
+  ],
   "3b86a20ad2f01d95": "스택에서 발견됨",
   "edd5611a96a67013": "무시됨",
   "3d6039f3e56f6448": "호스트 상태 대기 중",
@@ -14474,8 +14495,24 @@
   "4b45e056cfaefaf6": "스레드에서 제외",
   "5f029a6440de2840": "연결된 항목을 사용할 수 없음",
   "f4c3f09d10b451b3": "스레드의 환경을 사용할 수 없습니다.",
-  "d2645d42c8609ac7": [["count", "plural", { "other": [["count"], "개 연결됨"] }]],
-  "5b244ccb8a5d771e": [["count", "plural", { "other": [["count"], "개 열림"] }]],
+  "d2645d42c8609ac7": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], "개 연결됨"]
+      }
+    ]
+  ],
+  "5b244ccb8a5d771e": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], "개 열림"]
+      }
+    ]
+  ],
   "106c1bf3308a8c33": "지켜보는 중: 검사가 끝나거나, 누군가 댓글을 달거나, 브랜치가 충돌하면 에이전트가 깨어납니다",
   "15a560968264b0ed": "열기",
   "a4e0e1e0bad3dcd8": "연결된 풀 리퀘스트 없음",
@@ -14943,6 +14980,24 @@
   "b35256ca61016104": "소스 추가",
   "52814dd6f7d0a15c": "허브 추가",
   "27b770d3402abfa2": "고급",
+  "ce932b2eeb714547": "Off (manual only)",
+  "270cccdc170c4edc": "While subagents run",
+  "93b93b84e54cd805": "Always (up to limit)",
+  "ae84b48c3ba38c20": "Prompt cache panel",
+  "c944969ee55a7cee": "Reset enabled providers to default",
+  "d1cd4a78180718af": "Reset default auto-ping mode",
+  "96d70af6198fb476": "Default auto-ping mode",
+  "0d94102424cb1306": "Reset ping lead time to default",
+  "7fb448f158c31b33": "Ping lead seconds",
+  "3b3d03a64280fc10": "Reset max auto-pings to default",
+  "5c7dd024c8460548": "Max consecutive auto-pings",
+  "1b40906b43ec24d9": "Reset ping message to default",
+  "110180366383f7e3": "Keepalive ping message",
+  "1540bd4f44cf4855": "Show a 5-minute warm-cache timer with manual and automatic keepalive pings in the thread details panel for selected providers.",
+  "933750fc107f9a96": "Choose which providers show the prompt cache timer and receive automatic keepalive pings.",
+  "48213cdaa2252d25": "How many seconds before the 5-minute window expires to send an automatic keepalive ping.",
+  "66d6f6dec28f4f0f": "Maximum consecutive automatic pings in Always mode before waiting for your next message. Set to 0 for unlimited.",
+  "a8af95f85b3448c0": "Message sent to the chat for manual and automatic keepalive pings. Blank falls back to the default prompt.",
   "2f0c483a5aea8b35": "아트워크",
   "e1ade8e1d15f6e0d": "Nightly 아트워크",
   "e37677a15b1dc4dc": "Dev 아트워크",
@@ -15122,7 +15177,15 @@
   "e05df18a60c4310e": "공유 정책",
   "1a242d5421628927": "구독한 간격이 도래한 후 백그라운드 작업 실행 여부를 제어합니다.",
   "77fdf9a4e5c0285d": "백그라운드에서 원격 브랜치 상태를 새로 고칩니다.",
-  "f611fca39aa67e8f": [["count", "plural", { "other": "초" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "other": "초"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "제공자 상태 확인 간격",
   "bae66b38e31db722": "제공자 사용 가능 여부, 버전, 인증 상태를 새로 고칩니다. 모델 카탈로그 업데이트는 제공자 업데이트 확인을 따릅니다.",
   "4105164e21ea3baf": "호스트 전원 모니터",
@@ -16576,6 +16639,39 @@
   "4ca899fc9f087a9e": "그룹",
   "a8719ef28bc70f35": "조건",
   "f6000f71c73b475d": "항상",
+  "3a2ce0ad919c720d": "Could not send cache ping",
+  "0325345a208bc875": "Active",
+  "74dee61f208a04b1": "Cold",
+  "4eee110446d294a6": "Cooling",
+  "f08f8283d845532b": "Warm",
+  "8062974976f47543": "Sending keepalive ping…",
+  "f8871d27c278ddde": "Send a message to start the 5-minute cache timer.",
+  "1caf94480f00c813": "Agent working. Cache stays warm.",
+  "70f4d2d3b365c9dd": "Paused while waiting for approval or input",
+  "390b17db6769f028": [
+    "Waiting on ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " subagent"],
+        "other": [["count"], " subagents"]
+      }
+    ],
+    " · next in ",
+    ["nextPingIn"]
+  ],
+  "204dde85dfc43fda": ["Next in ", ["nextPingIn"], " · ", ["used"], "/", ["maxPings"]],
+  "c197a726ffbe2648": ["Next in ", ["nextPingIn"]],
+  "9c3695b4a26f1eb2": "Triggers while subagents run",
+  "54b3bc5adcc0a66f": ["Limit reached (", ["used"], "/", ["maxPings"], ")"],
+  "1290a7ed80d6f776": "Window elapsed. Send a turn or ping to warm.",
+  "0dd77946a5932c64": "Prompt cache",
+  "97199cfe435b3beb": "Send cache warmup ping",
+  "add844f20aa4503c": "Auto-ping mode",
+  "35bc5f944c1c9f0d": "Ping",
+  "5f8faca2d3a826a6": "Send a keepalive ping to keep the 5-minute cache warm",
+  "e1d35cc404279440": "Auto-ping",
   "43f352fb68f0096a": "When 식",
   "9ccdc3db777ed5db": [["command"], " 단축키 편집: ", ["shortcut"]],
   "5cc061b32f25fe0a": "할당되지 않음",
@@ -20247,6 +20343,14 @@
   "e53926e46882fb86": "알림 토스트 팝업 완료 입력 승인 실패",
   "5ac8ffe5a0115823": "로캘 번역 언어 english 영어 deutsch 독일어 español 스페인어 français 프랑스어 português 포르투갈어 brasil 브라질 중국어 中文 일본어 日本語 한국어 korean русский 스웨덴어 swedish svenska 러시아어 sprache idioma langue 语言 言語 язык",
   "c07429ef849c64c3": "타임스탬프 시계 로캘 시스템 브라우저 OS 12시간 24시간",
+  "d02a09b271420b0d": "gemini antigravity claude codex cache warm timer keepalive ping 5 minutes subagents",
+  "b5ba26c05c3d5d1e": "Enabled providers",
+  "6c48633bb4a043d4": "prompt cache antigravity gemini claude codex all providers",
+  "d1f70dce7ac2f822": "prompt cache antigravity gemini claude codex auto ping subagents always off",
+  "0948e610e9dac1b9": "Ping before expiry",
+  "e16dbcee240675c1": "prompt cache antigravity gemini lead seconds timer warmup",
+  "6c793c0fcc9e8baa": "prompt cache antigravity gemini ping limit cap always",
+  "8ac3b0bc92330b32": "prompt cache antigravity gemini ping text message",
   "91e5a5c66217e7d0": "출력 토큰 문단 버퍼링 대기 턴 레거시",
   "70b8c36ffa9244b8": "변경 사항 공백 무시 편집 기본값",
   "3d6868c98d7d9bc1": "접힘 펼침 접기 펼치기 파일 풀 리퀘스트 PR 코드 탭",
@@ -21207,6 +21311,7 @@
   "b11af3f3da3d494e": "선택한 환경을 스캔하는 동안에는 합계가 일부만 표시됩니다.",
   "8062808b87ce6032": "모델 가격",
   "cf5409d12fc3f53b": "모든 제공자",
+  "c29f4e5f49ff1953": "Default auto-ping mode for enabled providers. You can also override it per thread in the right panel.",
   "624edfb10567d447": "가격을 불러오지 않음",
   "2614b8d802282577": "읽기 전용 액세스",
   "2ffd304d8c1d42b1": "모델 ID를 입력하세요.",
@@ -22381,8 +22486,24 @@
   "f98a3eced4876b0c": "취미와 생활",
   "99787fcc8906b220": "이모지",
   "9f218771174cc38d": "모노그램",
-  "d181b3bad4079daa": [["count", "plural", { "other": ["T3 피드백 ", ["count"], "건을 작성함"] }]],
-  "e7c9da1231bedb7a": [["count", "plural", { "other": ["T3 피드백 ", ["count"], "건 작성 시도"] }]],
+  "d181b3bad4079daa": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["T3 피드백 ", ["count"], "건을 작성함"]
+      }
+    ]
+  ],
+  "e7c9da1231bedb7a": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["T3 피드백 ", ["count"], "건 작성 시도"]
+      }
+    ]
+  ],
   "99d5c1ebf7b55fa5": [
     [
       "status",
@@ -22397,8 +22518,24 @@
       }
     ]
   ],
-  "7691b8f075264bbf": [["count", "plural", { "other": ["T3 도구 ", ["count"], "회 검색함"] }]],
-  "8da6d26f2524bdc3": [["count", "plural", { "other": ["T3 도구 검색 ", ["count"], "회 시도"] }]],
+  "7691b8f075264bbf": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["T3 도구 ", ["count"], "회 검색함"]
+      }
+    ]
+  ],
+  "8da6d26f2524bdc3": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["T3 도구 검색 ", ["count"], "회 시도"]
+      }
+    ]
+  ],
   "0bbbf11cb77ddc50": [
     [
       "status",
@@ -22472,8 +22609,21 @@
   "a0a40e4f3b7652dd": [["label"], " 항목"],
   "6bfbb7478e35f0f6": "사전",
   "08af79b31299d04c": [
-    { "t": "span", "i": 2, "c": [{ "i": 3, "v": "v" }, "을(를) 통한 "] },
-    { "i": 1, "v": "v" }
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        {
+          "i": 3,
+          "v": "v"
+        },
+        "을(를) 통한 "
+      ]
+    },
+    {
+      "i": 1,
+      "v": "v"
+    }
   ],
   "1d39176684bf17b3": "스킬 지침을 삽입하지 못했습니다. 완전하고 읽을 수 있는 로컬 스킬 파일을 선택하세요.",
   "c626556267b04869": "받아쓰기 내용이 전송되지 않았습니다. 원래 초안에서 키를 안전하게 저장하거나 삭제한 후 다시 보내세요.",
@@ -22496,11 +22646,21 @@
     " 소유자 설정을 따릅니다."
   ],
   "a21254b9f28477f8": [["repository"], "에 대한 ", ["label"], " 계정"],
-  "ee6b90e6f14ca6b5": ["기본값(", { "t": "RedactedLogin", "i": 1 }, ")"],
+  "ee6b90e6f14ca6b5": [
+    "기본값(",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
   "affaa9baf4210546": "기본값",
   "9074ac3bf0bf490a": [
     "이 로그인이 더 이상 로그인되어 있지 않아 ",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     "은(는) 기본 계정을 사용합니다."
   ],
   "4e1b110c75783939": "재정의 해제",

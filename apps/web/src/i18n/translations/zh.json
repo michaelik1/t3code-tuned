@@ -7669,7 +7669,11 @@
           [
             "term",
             "select",
-            { "cr": "change request", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "change request",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ]
       }
@@ -12621,7 +12625,17 @@
   "ec4bf0bce12d6b9c": "正在关联…",
   "3e42814d5a07cf27": "关联",
   "2fa87a620c5db1e0": "关联 PR",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " 想要合并到 ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " 想要合并到 ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "无法保存维护者权限",
   "0132728080519974": [
     "复制 ",
@@ -14176,7 +14190,14 @@
   "90084d8fffa782d8": "由你关联",
   "d7ed527e069220cf": "从本会话创建",
   "8f6d43742110dd63": "由智能体关联",
-  "a3d03da7c8b9912e": ["关联于", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "关联于",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "在堆叠中发现",
   "edd5611a96a67013": "已忽略",
   "3d6039f3e56f6448": "等待托管平台状态",
@@ -14202,8 +14223,24 @@
   "4b45e056cfaefaf6": "从会话中忽略",
   "5f029a6440de2840": "已关联项不可用",
   "f4c3f09d10b451b3": "此会话的环境不可用。",
-  "d2645d42c8609ac7": [["count", "plural", { "other": ["已关联 ", ["count"], " 个"] }]],
-  "5b244ccb8a5d771e": [["count", "plural", { "other": [["count"], " 个开放"] }]],
+  "d2645d42c8609ac7": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["已关联 ", ["count"], " 个"]
+      }
+    ]
+  ],
+  "5b244ccb8a5d771e": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 个开放"]
+      }
+    ]
+  ],
   "106c1bf3308a8c33": "关注中：检查完成、有人评论或分支出现冲突时，智能体会被唤醒",
   "15a560968264b0ed": "打开",
   "a4e0e1e0bad3dcd8": "没有已关联的 PR",
@@ -14668,6 +14705,24 @@
   "b35256ca61016104": "添加来源",
   "52814dd6f7d0a15c": "添加中转站",
   "27b770d3402abfa2": "高级",
+  "ce932b2eeb714547": "Off (manual only)",
+  "270cccdc170c4edc": "While subagents run",
+  "93b93b84e54cd805": "Always (up to limit)",
+  "ae84b48c3ba38c20": "Prompt cache panel",
+  "c944969ee55a7cee": "Reset enabled providers to default",
+  "d1cd4a78180718af": "Reset default auto-ping mode",
+  "96d70af6198fb476": "Default auto-ping mode",
+  "0d94102424cb1306": "Reset ping lead time to default",
+  "7fb448f158c31b33": "Ping lead seconds",
+  "3b3d03a64280fc10": "Reset max auto-pings to default",
+  "5c7dd024c8460548": "Max consecutive auto-pings",
+  "1b40906b43ec24d9": "Reset ping message to default",
+  "110180366383f7e3": "Keepalive ping message",
+  "1540bd4f44cf4855": "Show a 5-minute warm-cache timer with manual and automatic keepalive pings in the thread details panel for selected providers.",
+  "933750fc107f9a96": "Choose which providers show the prompt cache timer and receive automatic keepalive pings.",
+  "48213cdaa2252d25": "How many seconds before the 5-minute window expires to send an automatic keepalive ping.",
+  "66d6f6dec28f4f0f": "Maximum consecutive automatic pings in Always mode before waiting for your next message. Set to 0 for unlimited.",
+  "a8af95f85b3448c0": "Message sent to the chat for manual and automatic keepalive pings. Blank falls back to the default prompt.",
   "2f0c483a5aea8b35": "背景图",
   "e1ade8e1d15f6e0d": "Nightly 背景图",
   "e37677a15b1dc4dc": "开发版背景图",
@@ -14847,7 +14902,15 @@
   "e05df18a60c4310e": "共享策略",
   "1a242d5421628927": "控制后台任务达到设定间隔后是否允许运行。",
   "77fdf9a4e5c0285d": "在后台刷新远程分支状态。",
-  "f611fca39aa67e8f": [["count", "plural", { "other": "秒" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "other": "秒"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "提供方状态检查间隔",
   "bae66b38e31db722": "刷新提供方的可用状态、版本和认证状态。模型目录是否更新取决于“提供方更新检查”设置。",
   "4105164e21ea3baf": "主机电源监测",
@@ -16281,6 +16344,39 @@
   "4ca899fc9f087a9e": "条件组",
   "a8719ef28bc70f35": "生效条件",
   "f6000f71c73b475d": "始终",
+  "3a2ce0ad919c720d": "Could not send cache ping",
+  "0325345a208bc875": "Active",
+  "74dee61f208a04b1": "Cold",
+  "4eee110446d294a6": "Cooling",
+  "f08f8283d845532b": "Warm",
+  "8062974976f47543": "Sending keepalive ping…",
+  "f8871d27c278ddde": "Send a message to start the 5-minute cache timer.",
+  "1caf94480f00c813": "Agent working. Cache stays warm.",
+  "70f4d2d3b365c9dd": "Paused while waiting for approval or input",
+  "390b17db6769f028": [
+    "Waiting on ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " subagent"],
+        "other": [["count"], " subagents"]
+      }
+    ],
+    " · next in ",
+    ["nextPingIn"]
+  ],
+  "204dde85dfc43fda": ["Next in ", ["nextPingIn"], " · ", ["used"], "/", ["maxPings"]],
+  "c197a726ffbe2648": ["Next in ", ["nextPingIn"]],
+  "9c3695b4a26f1eb2": "Triggers while subagents run",
+  "54b3bc5adcc0a66f": ["Limit reached (", ["used"], "/", ["maxPings"], ")"],
+  "1290a7ed80d6f776": "Window elapsed. Send a turn or ping to warm.",
+  "0dd77946a5932c64": "Prompt cache",
+  "97199cfe435b3beb": "Send cache warmup ping",
+  "add844f20aa4503c": "Auto-ping mode",
+  "35bc5f944c1c9f0d": "Ping",
+  "5f8faca2d3a826a6": "Send a keepalive ping to keep the 5-minute cache warm",
+  "e1d35cc404279440": "Auto-ping",
   "43f352fb68f0096a": "生效条件表达式",
   "9ccdc3db777ed5db": ["编辑 ", ["command"], " 的快捷键：", ["shortcut"]],
   "5cc061b32f25fe0a": "未分配",
@@ -19903,6 +19999,14 @@
   "e53926e46882fb86": "通知 提示 弹窗 完成 输入 批准 失败",
   "5ac8ffe5a0115823": "语言 区域 翻译 english deutsch german español spanish français french português portuguese brasil brazilian chinese 中文 简体中文 japanese 日本語 korean 한국어 russian русский 瑞典语 swedish svenska sprache idioma langue 语言 言語 언어 язык",
   "c07429ef849c64c3": "时间格式 时钟 区域 系统 浏览器 操作系统 12 小时 24 小时",
+  "d02a09b271420b0d": "gemini antigravity claude codex cache warm timer keepalive ping 5 minutes subagents",
+  "b5ba26c05c3d5d1e": "Enabled providers",
+  "6c48633bb4a043d4": "prompt cache antigravity gemini claude codex all providers",
+  "d1f70dce7ac2f822": "prompt cache antigravity gemini claude codex auto ping subagents always off",
+  "0948e610e9dac1b9": "Ping before expiry",
+  "e16dbcee240675c1": "prompt cache antigravity gemini lead seconds timer warmup",
+  "6c793c0fcc9e8baa": "prompt cache antigravity gemini ping limit cap always",
+  "8ac3b0bc92330b32": "prompt cache antigravity gemini ping text message",
   "91e5a5c66217e7d0": "输出 token 段落 缓冲 等待 轮次 旧版",
   "70b8c36ffa9244b8": "差异 忽略 空格 编辑 默认",
   "3d6868c98d7d9bc1": "折叠 展开 收起 文件 PR pr 代码 标签页",
@@ -20832,6 +20936,7 @@
   "b11af3f3da3d494e": "选中的环境仍在扫描，总计暂不完整。",
   "8062808b87ce6032": "模型价格",
   "cf5409d12fc3f53b": "所有提供方",
+  "c29f4e5f49ff1953": "Default auto-ping mode for enabled providers. You can also override it per thread in the right panel.",
   "624edfb10567d447": "价格未加载",
   "2614b8d802282577": "只读权限",
   "2ffd304d8c1d42b1": "请输入模型 ID。",
@@ -22000,8 +22105,24 @@
   "f98a3eced4876b0c": "娱乐与生活",
   "99787fcc8906b220": "表情",
   "9f218771174cc38d": "字母图标",
-  "d181b3bad4079daa": [["count", "plural", { "other": ["已撰写 ", ["count"], " 份 T3 反馈"] }]],
-  "e7c9da1231bedb7a": [["count", "plural", { "other": ["尝试撰写 ", ["count"], " 份 T3 反馈"] }]],
+  "d181b3bad4079daa": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["已撰写 ", ["count"], " 份 T3 反馈"]
+      }
+    ]
+  ],
+  "e7c9da1231bedb7a": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["尝试撰写 ", ["count"], " 份 T3 反馈"]
+      }
+    ]
+  ],
   "99d5c1ebf7b55fa5": [
     [
       "status",
@@ -22016,8 +22137,24 @@
       }
     ]
   ],
-  "7691b8f075264bbf": [["count", "plural", { "other": ["已搜索 T3 工具 ", ["count"], " 次"] }]],
-  "8da6d26f2524bdc3": [["count", "plural", { "other": ["尝试搜索 T3 工具 ", ["count"], " 次"] }]],
+  "7691b8f075264bbf": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["已搜索 T3 工具 ", ["count"], " 次"]
+      }
+    ]
+  ],
+  "8da6d26f2524bdc3": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["尝试搜索 T3 工具 ", ["count"], " 次"]
+      }
+    ]
+  ],
   "0bbbf11cb77ddc50": [
     [
       "status",
@@ -22091,8 +22228,22 @@
   "a0a40e4f3b7652dd": [["label"], "条目"],
   "6bfbb7478e35f0f6": "词典",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": ["（经由 ", { "i": 3, "v": "v" }, "）"] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        "（经由 ",
+        {
+          "i": 3,
+          "v": "v"
+        },
+        "）"
+      ]
+    }
   ],
   "1d39176684bf17b3": "无法插入技能说明。请选择完整且可读的本地技能文件。",
   "c626556267b04869": "听写内容未发送。请先安全保存或移除原草稿中的密钥，然后重新发送。",
@@ -22116,9 +22267,23 @@
     " 所有者的设置。"
   ],
   "a21254b9f28477f8": [["repository"], " 使用的 ", ["label"], " 账户"],
-  "ee6b90e6f14ca6b5": ["默认（", { "t": "RedactedLogin", "i": 1 }, "）"],
+  "ee6b90e6f14ca6b5": [
+    "默认（",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    "）"
+  ],
   "affaa9baf4210546": "默认",
-  "9074ac3bf0bf490a": ["此登录账户已不再登录，因此 ", { "i": 1, "v": "v" }, " 使用默认账户。"],
+  "9074ac3bf0bf490a": [
+    "此登录账户已不再登录，因此 ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " 使用默认账户。"
+  ],
   "4e1b110c75783939": "清除覆盖",
   "8c55d525001ecbb6": "仓库所有者",
   "4e15e440ba9dc3f5": "仓库",

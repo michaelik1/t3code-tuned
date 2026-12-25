@@ -8434,7 +8434,11 @@
           [
             "term",
             "select",
-            { "cr": "solicitação de alteração", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "solicitação de alteração",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8443,7 +8447,11 @@
           [
             "term",
             "select",
-            { "cr": "solicitações de alteração", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "solicitações de alteração",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -13667,7 +13675,17 @@
   "ec4bf0bce12d6b9c": "Vinculando...",
   "3e42814d5a07cf27": "Vincular",
   "2fa87a620c5db1e0": "Vincular pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " quer mesclar em ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " quer mesclar em ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Não foi possível salvar o acesso dos mantenedores",
   "0132728080519974": [
     "Falha ao copiar o link ",
@@ -15326,7 +15344,14 @@
   "90084d8fffa782d8": "Vinculado por você",
   "d7ed527e069220cf": "Criado a partir desta thread",
   "8f6d43742110dd63": "Vinculado pelo agente",
-  "a3d03da7c8b9912e": ["vinculado", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "vinculado",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Encontrado na pilha",
   "edd5611a96a67013": "Dispensado",
   "3d6039f3e56f6448": "Aguardando o estado do host",
@@ -15359,10 +15384,24 @@
   "5f029a6440de2840": "Itens vinculados indisponíveis",
   "f4c3f09d10b451b3": "O ambiente da thread não está disponível.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " vinculado"], "other": [["count"], " vinculados"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " vinculado"],
+        "other": [["count"], " vinculados"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " aberto"], "other": [["count"], " abertos"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " aberto"],
+        "other": [["count"], " abertos"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Acompanhando: o agente é ativado quando as verificações terminam, alguém comenta ou o branch entra em conflito",
   "15a560968264b0ed": "Abrir",
@@ -15875,6 +15914,24 @@
   "b35256ca61016104": "Adicionar fonte",
   "52814dd6f7d0a15c": "Adicionar hub",
   "27b770d3402abfa2": "Avançado",
+  "ce932b2eeb714547": "Off (manual only)",
+  "270cccdc170c4edc": "While subagents run",
+  "93b93b84e54cd805": "Always (up to limit)",
+  "ae84b48c3ba38c20": "Prompt cache panel",
+  "c944969ee55a7cee": "Reset enabled providers to default",
+  "d1cd4a78180718af": "Reset default auto-ping mode",
+  "96d70af6198fb476": "Default auto-ping mode",
+  "0d94102424cb1306": "Reset ping lead time to default",
+  "7fb448f158c31b33": "Ping lead seconds",
+  "3b3d03a64280fc10": "Reset max auto-pings to default",
+  "5c7dd024c8460548": "Max consecutive auto-pings",
+  "1b40906b43ec24d9": "Reset ping message to default",
+  "110180366383f7e3": "Keepalive ping message",
+  "1540bd4f44cf4855": "Show a 5-minute warm-cache timer with manual and automatic keepalive pings in the thread details panel for selected providers.",
+  "933750fc107f9a96": "Choose which providers show the prompt cache timer and receive automatic keepalive pings.",
+  "48213cdaa2252d25": "How many seconds before the 5-minute window expires to send an automatic keepalive ping.",
+  "66d6f6dec28f4f0f": "Maximum consecutive automatic pings in Always mode before waiting for your next message. Set to 0 for unlimited.",
+  "a8af95f85b3448c0": "Message sent to the chat for manual and automatic keepalive pings. Blank falls back to the default prompt.",
   "2f0c483a5aea8b35": "Arte",
   "e1ade8e1d15f6e0d": "Arte do Nightly",
   "e37677a15b1dc4dc": "Arte do Dev",
@@ -16055,7 +16112,16 @@
   "e05df18a60c4310e": "Política compartilhada",
   "1a242d5421628927": "Controla se o trabalho em segundo plano pode rodar depois que um intervalo inscrito dispara.",
   "77fdf9a4e5c0285d": "Atualiza o status dos branches remotos em segundo plano.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "segundo", "other": "segundos" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "segundo",
+        "other": "segundos"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervalo de saúde dos provedores",
   "bae66b38e31db722": "Atualiza a disponibilidade, as versões e o estado de autenticação dos provedores. As atualizações do catálogo de modelos seguem as verificações de atualização dos provedores.",
   "4105164e21ea3baf": "Monitor de energia do host",
@@ -17563,6 +17629,39 @@
   "4ca899fc9f087a9e": "Grupo",
   "a8719ef28bc70f35": "Quando",
   "f6000f71c73b475d": "Sempre",
+  "3a2ce0ad919c720d": "Could not send cache ping",
+  "0325345a208bc875": "Active",
+  "74dee61f208a04b1": "Cold",
+  "4eee110446d294a6": "Cooling",
+  "f08f8283d845532b": "Warm",
+  "8062974976f47543": "Sending keepalive ping…",
+  "f8871d27c278ddde": "Send a message to start the 5-minute cache timer.",
+  "1caf94480f00c813": "Agent working. Cache stays warm.",
+  "70f4d2d3b365c9dd": "Paused while waiting for approval or input",
+  "390b17db6769f028": [
+    "Waiting on ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " subagent"],
+        "other": [["count"], " subagents"]
+      }
+    ],
+    " · next in ",
+    ["nextPingIn"]
+  ],
+  "204dde85dfc43fda": ["Next in ", ["nextPingIn"], " · ", ["used"], "/", ["maxPings"]],
+  "c197a726ffbe2648": ["Next in ", ["nextPingIn"]],
+  "9c3695b4a26f1eb2": "Triggers while subagents run",
+  "54b3bc5adcc0a66f": ["Limit reached (", ["used"], "/", ["maxPings"], ")"],
+  "1290a7ed80d6f776": "Window elapsed. Send a turn or ping to warm.",
+  "0dd77946a5932c64": "Prompt cache",
+  "97199cfe435b3beb": "Send cache warmup ping",
+  "add844f20aa4503c": "Auto-ping mode",
+  "35bc5f944c1c9f0d": "Ping",
+  "5f8faca2d3a826a6": "Send a keepalive ping to keep the 5-minute cache warm",
+  "e1d35cc404279440": "Auto-ping",
   "43f352fb68f0096a": "Expressão when",
   "9ccdc3db777ed5db": ["Editar atalho de ", ["command"], ": ", ["shortcut"]],
   "5cc061b32f25fe0a": "Não atribuído",
@@ -21321,6 +21420,14 @@
   "e53926e46882fb86": "notificação aviso pop-up conclusão resposta aprovação falha",
   "5ac8ffe5a0115823": "idioma localidade tradução inglês english deutsch alemão español espanhol français francês português portuguese brasil brasileiro chinês 中文 japonês 日本語 coreano 한국어 russo русский sueco swedish svenska sprache idioma langue 语言 言語 언어 язык",
   "c07429ef849c64c3": "horário relógio localidade sistema navegador so 12 horas 24 horas",
+  "d02a09b271420b0d": "gemini antigravity claude codex cache warm timer keepalive ping 5 minutes subagents",
+  "b5ba26c05c3d5d1e": "Enabled providers",
+  "6c48633bb4a043d4": "prompt cache antigravity gemini claude codex all providers",
+  "d1f70dce7ac2f822": "prompt cache antigravity gemini claude codex auto ping subagents always off",
+  "0948e610e9dac1b9": "Ping before expiry",
+  "e16dbcee240675c1": "prompt cache antigravity gemini lead seconds timer warmup",
+  "6c793c0fcc9e8baa": "prompt cache antigravity gemini ping limit cap always",
+  "8ac3b0bc92330b32": "prompt cache antigravity gemini ping text message",
   "91e5a5c66217e7d0": "saída token parágrafo em buffer aguardar turno legado",
   "70b8c36ffa9244b8": "diff ignorar espaços edições padrão",
   "3d6868c98d7d9bc1": "recolhido expandido recolher expandir arquivos pull request pr aba código",
@@ -22364,6 +22471,7 @@
   "b11af3f3da3d494e": "Os totais são parciais enquanto os ambientes selecionados são verificados.",
   "8062808b87ce6032": "Preços dos modelos",
   "cf5409d12fc3f53b": "Todos os provedores",
+  "c29f4e5f49ff1953": "Default auto-ping mode for enabled providers. You can also override it per thread in the right panel.",
   "624edfb10567d447": "Preços não carregados",
   "2614b8d802282577": "Acesso somente leitura",
   "2ffd304d8c1d42b1": "Informe o ID de um modelo.",
@@ -23736,8 +23844,21 @@
   "a0a40e4f3b7652dd": ["Entradas do ", ["label"]],
   "6bfbb7478e35f0f6": "dicionário",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" via ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " via ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Não foi possível inserir as instruções da habilidade. Escolha um arquivo de habilidade local completo e legível.",
   "c626556267b04869": "O ditado não foi enviado. Proteja ou remova as chaves do rascunho original e envie novamente.",
@@ -23761,11 +23882,21 @@
     " nas configurações de Controle de versão."
   ],
   "a21254b9f28477f8": ["Conta do ", ["label"], " para ", ["repository"]],
-  "ee6b90e6f14ca6b5": ["Padrão (", { "t": "RedactedLogin", "i": 1 }, ")"],
+  "ee6b90e6f14ca6b5": [
+    "Padrão (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
   "affaa9baf4210546": "Padrão",
   "9074ac3bf0bf490a": [
     "Este login não está mais conectado, então ",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " usa a conta padrão."
   ],
   "4e1b110c75783939": "Remover substituição",
