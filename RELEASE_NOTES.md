@@ -9,10 +9,11 @@
 - **Codex WindowsApps Auto-Repair** — automatically updates stale `WindowsApps\OpenAI.Codex_*` paths in Codex config and bundled plugin manifests on Windows so Computer Use / Skydive (`cua_repl`, `node_repl`) keep working after Microsoft Store updates.
 - **Blue Image Chips** — restores the blue accent color on inline image attachment chips in the composer and chat timeline.
 - **Unified Usage Limit Bars** — replaces chunky quota pills in Thread Details with sleek thin progress bars matching Context/CPU/Memory/Disk, adds a 1-click refresh button, defaults groups to expanded, and shows `5h · Weekly` percentages when collapsed.
+- **Prompt Cache Keepalive** — adds an opt-in 5-minute warm-cache countdown and manual/automatic keepalive ping card in Thread Details with per-provider filtering (defaults to Antigravity), per-thread `Off` / `Subagents` / `Always` auto-ping modes, and background tracking while waiting on subagents.
 
 ### Changes
 
-- Added **Unified Usage Limit Bars** in Thread Details: restores native `UsageRow` thin bars with 1px pace ticks and original truncated labels, defaults usage groups to open, displays `5h · Weekly` percentages in the collapsed header, and adds a 1-click refresh button beside the collapse chevron.
+- Added **Prompt Cache Keepalive** (`Settings → General → Prompt cache` and Thread Details card): tracks the 5-minute warm prompt-cache window with a manual `Ping` button, per-thread `Auto-ping` mode selector (`Off` / `Subagents` / `Always`, default `Subagents`), configurable provider filter (`All providers`, `Antigravity`, `Claude`, `Codex`, etc.), lead time, consecutive ping cap, and customizable multi-line ping message.
 
 ### Downloads
 
